@@ -2,5 +2,11 @@
   "rewrites": [
     { "source": "/give/:category(offering|thanksgiving|project)", "destination": "/index.html" },
     { "source": "/connect/:form(first-timer|membership|join|prayer|counselling)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    }
   ]
 }

@@ -123,11 +123,12 @@
     children: "photo-1543689604-6fe8dbcd1f59",
     media: "photo-1605067063351-f81bc6041251",
   };
+  const LA = (p) => (window.__ASSETS && window.__ASSETS[p]) || p;
   const PID = (n) => (n.startsWith("photo-") ? n : REAL[n]);
   const U = (n, w) =>
     PID(n)
       ? `https://images.unsplash.com/${PID(n)}?auto=format&fit=crop&q=78&w=${w}`
-      : `assets/${n}.webp`;
+      : LA(`assets/${n}.webp`);
   const IMG = (n, sm) => U(n, sm ? 800 : 1800);
   const pic = (n, alt = "", sizes = "(max-width:600px) 100vw, 33vw") =>
     `<img src="${U(n, 1200)}" srcset="${[480, 800, 1200, 1800, 2600].map((w) => `${U(n, w)} ${w}w`).join(", ")}" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async" data-local="assets/${REAL[n] && !/^(women|men|children|media)$/.test(n) ? n : "worship"}.webp">`;
@@ -1017,7 +1018,7 @@
     heroBg = $("#heroBg");
   const allowVideo = !reduce && !saveData;
   if (allowVideo && heroVideo.isConnected) {
-    heroVideo.src = "assets/hero-480.mp4";
+    heroVideo.src = LA("assets/hero-480.mp4");
     heroVideo.play()?.catch(() => {});
   }
   const setV = (play) => {
@@ -1033,7 +1034,7 @@
   if (!allowVideo) vToggle.classList.add("paused");
   vToggle.addEventListener("click", () => {
     if (!heroVideo.src)
-      heroVideo.src = small() ? "assets/hero-480.mp4" : "assets/hero-720.mp4";
+      heroVideo.src = LA(small() ? "assets/hero-480.mp4" : "assets/hero-720.mp4");
     setV(heroVideo.paused);
   });
   const vidIO = new IntersectionObserver(
@@ -1043,7 +1044,7 @@
         if (en.isIntersecting) {
           if (!allowVideo || small()) return;
           if (!v.dataset.loaded) {
-            $$("source", v).forEach((s) => (s.src = s.dataset.src));
+            $$("source", v).forEach((s) => (s.src = LA(s.dataset.src)));
             v.preload = "auto";
             v.load();
             v.dataset.loaded = 1;

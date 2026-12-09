@@ -32,7 +32,7 @@
         if (m) document.write('<base href="' + m[1] + '">');
       })();
     </script>
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=20261209" />
     <script>
       addEventListener(
         "error",
@@ -41,7 +41,7 @@
           if (t && t.tagName === "IMG" && t.dataset.local && !t.dataset.fb) {
             t.dataset.fb = 1;
             t.removeAttribute("srcset");
-            t.src = t.dataset.local;
+            t.src = (window.__ASSETS && window.__ASSETS[t.dataset.local]) || t.dataset.local;
           }
         },
         true,
@@ -2890,6 +2890,6 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/main.js" defer></script>
+    <script src="js/main.js?v=20261209" defer></script>
   </body>
 </html>

@@ -2,3 +2,10 @@
 RewriteEngine On
 RewriteRule ^give/(offering|thanksgiving|project)/?$ index.html [L]
 RewriteRule ^connect/(first-timer|membership|join|prayer|counselling)/?$ index.html [L]
+
+# Always check for the latest page, styles and scripts
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
