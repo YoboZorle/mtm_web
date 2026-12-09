@@ -7,8 +7,9 @@
         {
             "type": "editor-browser",
             "request": "launch",
-            "name": "Open index.html",
-            "url": "file:///Users/yobo/Downloads/MTM/mtm/index.html"
+            "name": "Launch Integrated Browser against localhost",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}"
         }
     ]
 }
