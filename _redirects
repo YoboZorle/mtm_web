@@ -1,0 +1,9 @@
+# Netlify: serve the site for the giving and connect links
+/give/offering            /index.html  200
+/give/thanksgiving        /index.html  200
+/give/project             /index.html  200
+/connect/first-timer      /index.html  200
+/connect/membership       /index.html  200
+/connect/join             /index.html  200
+/connect/prayer           /index.html  200
+/connect/counselling      /index.html  200

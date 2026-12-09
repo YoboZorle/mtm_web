@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifestation Time Ministries</title>
+<script>
+  // Hosts without rewrites (e.g. GitHub Pages): send /give/<category> and /connect/<form> links to the right place.
+  (function () {
+    var p = location.pathname;
+    var g = p.match(/^(.*\/)give\/(offering|thanksgiving|project)\/?$/);
+    var c = p.match(/^(.*\/)connect\/(first-timer|membership|join|prayer|counselling)\/?$/);
+    location.replace(g ? g[1] + '#give-' + g[2] : c ? c[1] + '#' + c[2] : '/');
+  })();
+</script>
+</head>
+<body style="background:#120d09;color:#f5ecdf;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0">
+<p>Opening Manifestation Time Ministries… <a href="/" style="color:#d9a25f">Continue</a></p>
+</body>
+</html>

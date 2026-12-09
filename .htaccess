@@ -1,0 +1,4 @@
+# Apache / cPanel hosting: serve the site for the giving and connect links
+RewriteEngine On
+RewriteRule ^give/(offering|thanksgiving|project)/?$ index.html [L]
+RewriteRule ^connect/(first-timer|membership|join|prayer|counselling)/?$ index.html [L]

@@ -26,6 +26,12 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        var m = location.pathname.match(/^(.*\/)(give\/(offering|thanksgiving|project)|connect\/(first-timer|membership|join|prayer|counselling))\/?$/);
+        if (m) document.write('<base href="' + m[1] + '">');
+      })();
+    </script>
     <link rel="stylesheet" href="css/style.css" />
     <script>
       addEventListener(
@@ -271,15 +277,15 @@
               ><span class="dot"></span>Watch live</span
             ></a
           >
-          <a href="#shop" data-link>Shop</a>
+          <a href="#" data-store>Shop</a>
           <a href="#give" data-link>Give</a>
           <a href="#contact" data-link>Contact</a>
         </nav>
         <div class="hdr-cta">
-          <button class="hdr-cart" id="hdrCart" aria-label="Open cart">
+          <a class="hdr-store" id="hdrStore" href="#" data-store aria-label="Shop our store on Selar">
             <svg class="ico"><use href="#i-bag" /></svg
-            ><span class="cart-n" data-cart-n>0</span>
-          </button>
+            ><span class="store-ping" aria-hidden="true"></span>
+          </a>
           <button
             class="burger"
             id="burger"
@@ -299,7 +305,7 @@
           <a href="#ministries" data-link>Our ministries</a>
           <a href="#services" data-link>Services</a>
           <a href="#" data-yt>Watch live</a>
-          <a href="#shop" data-link>Shop</a>
+          <a href="#" data-store>Shop</a>
           <a href="#give" data-link>Give</a>
           <a href="#contact" data-link>Contact us</a>
         </div>
@@ -467,15 +473,9 @@
 
         <section class="encounter" id="encounter">
           <div class="fl f1" data-speed="-0.18">
-            <img
-              src="https://scontent-los4-1.xx.fbcdn.net/v/t39.30808-6/897702366_1558070586353305_8237318527007299745_n.avif?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s1536x2048&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=1vxDLsDVKksQ7kNvwEqigEb&_nc_oc=AdrVHsk-t4mwAi5u3RVoiINEL653IElxS6g-SOPwyzJZrfffCVq7NOa5ofnymRDi6_0&_nc_zt=23&_nc_ht=scontent-los4-1.xx&_nc_gid=yULv4YAaupKBcTp7QpNggg&_nc_ss=7b2a8&oh=00_AQTEXbOh5kbYioJHUD2L2eftw-RXn_oSd4JdK0P2CsixYQ&oe=6B07161D"
-              srcset="
-                https://scontent-los4-1.xx.fbcdn.net/v/t39.30808-6/897702366_1558070586353305_8237318527007299745_n.avif?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s1536x2048&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=1vxDLsDVKksQ7kNvwEqigEb&_nc_oc=AdrVHsk-t4mwAi5u3RVoiINEL653IElxS6g-SOPwyzJZrfffCVq7NOa5ofnymRDi6_0&_nc_zt=23&_nc_ht=scontent-los4-1.xx&_nc_gid=yULv4YAaupKBcTp7QpNggg&_nc_ss=7b2a8&oh=00_AQTEXbOh5kbYioJHUD2L2eftw-RXn_oSd4JdK0P2CsixYQ&oe=6B07161D   480w,
-                https://scontent-los4-1.xx.fbcdn.net/v/t39.30808-6/897702366_1558070586353305_8237318527007299745_n.avif?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s1536x2048&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=1vxDLsDVKksQ7kNvwEqigEb&_nc_oc=AdrVHsk-t4mwAi5u3RVoiINEL653IElxS6g-SOPwyzJZrfffCVq7NOa5ofnymRDi6_0&_nc_zt=23&_nc_ht=scontent-los4-1.xx&_nc_gid=yULv4YAaupKBcTp7QpNggg&_nc_ss=7b2a8&oh=00_AQTEXbOh5kbYioJHUD2L2eftw-RXn_oSd4JdK0P2CsixYQ&oe=6B07161D   800w,
-                https://scontent-los4-1.xx.fbcdn.net/v/t39.30808-6/897702366_1558070586353305_8237318527007299745_n.avif?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s1536x2048&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=1vxDLsDVKksQ7kNvwEqigEb&_nc_oc=AdrVHsk-t4mwAi5u3RVoiINEL653IElxS6g-SOPwyzJZrfffCVq7NOa5ofnymRDi6_0&_nc_zt=23&_nc_ht=scontent-los4-1.xx&_nc_gid=yULv4YAaupKBcTp7QpNggg&_nc_ss=7b2a8&oh=00_AQTEXbOh5kbYioJHUD2L2eftw-RXn_oSd4JdK0P2CsixYQ&oe=6B07161D 1200w,
-                https://scontent-los4-1.xx.fbcdn.net/v/t39.30808-6/897702366_1558070586353305_8237318527007299745_n.avif?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s1536x2048&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=1vxDLsDVKksQ7kNvwEqigEb&_nc_oc=AdrVHsk-t4mwAi5u3RVoiINEL653IElxS6g-SOPwyzJZrfffCVq7NOa5ofnymRDi6_0&_nc_zt=23&_nc_ht=scontent-los4-1.xx&_nc_gid=yULv4YAaupKBcTp7QpNggg&_nc_ss=7b2a8&oh=00_AQTEXbOh5kbYioJHUD2L2eftw-RXn_oSd4JdK0P2CsixYQ&oe=6B07161D 1800w,
-                https://scontent-los4-1.xx.fbcdn.net/v/t39.30808-6/897702366_1558070586353305_8237318527007299745_n.avif?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s1536x2048&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=1vxDLsDVKksQ7kNvwEqigEb&_nc_oc=AdrVHsk-t4mwAi5u3RVoiINEL653IElxS6g-SOPwyzJZrfffCVq7NOa5ofnymRDi6_0&_nc_zt=23&_nc_ht=scontent-los4-1.xx&_nc_gid=yULv4YAaupKBcTp7QpNggg&_nc_ss=7b2a8&oh=00_AQTEXbOh5kbYioJHUD2L2eftw-RXn_oSd4JdK0P2CsixYQ&oe=6B07161D 2600w
-              "
+            <img data-media="welcome-1"
+              src="https://images.unsplash.com/photo-1740761027004-d607726d6636?auto=format&fit=crop&q=78&w=1200"
+              srcset="https://images.unsplash.com/photo-1740761027004-d607726d6636?auto=format&fit=crop&q=78&w=480 480w, https://images.unsplash.com/photo-1740761027004-d607726d6636?auto=format&fit=crop&q=78&w=800 800w, https://images.unsplash.com/photo-1740761027004-d607726d6636?auto=format&fit=crop&q=78&w=1200 1200w, https://images.unsplash.com/photo-1740761027004-d607726d6636?auto=format&fit=crop&q=78&w=1800 1800w, https://images.unsplash.com/photo-1740761027004-d607726d6636?auto=format&fit=crop&q=78&w=2600 2600w"
               data-local="assets/friends.webp"
               sizes="(max-width:900px) 40vw, 18vw"
               alt="Church members together"
@@ -484,7 +484,7 @@
             />
           </div>
           <div class="fl f2" data-speed="0.14">
-            <img
+            <img data-media="welcome-2"
               src="https://images.unsplash.com/photo-1570786032462-2efc3ca8fccd?auto=format&fit=crop&q=78&w=1200"
               srcset="
                 https://images.unsplash.com/photo-1570786032462-2efc3ca8fccd?auto=format&fit=crop&q=78&w=480   480w,
@@ -501,7 +501,7 @@
             />
           </div>
           <div class="fl f3" data-speed="-0.1">
-            <img
+            <img data-media="welcome-3"
               src="https://images.unsplash.com/photo-1576506542790-51244b486a6b?auto=format&fit=crop&q=78&w=1200"
               srcset="
                 https://images.unsplash.com/photo-1576506542790-51244b486a6b?auto=format&fit=crop&q=78&w=480   480w,
@@ -518,7 +518,7 @@
             />
           </div>
           <div class="fl f4" data-speed="0.2">
-            <img
+            <img data-media="welcome-4"
               src="https://images.unsplash.com/photo-1725245943265-87f48e6c3ce3?auto=format&fit=crop&q=78&w=1200"
               srcset="
                 https://images.unsplash.com/photo-1725245943265-87f48e6c3ce3?auto=format&fit=crop&q=78&w=480   480w,
@@ -745,7 +745,7 @@
 
         <section class="pastor slim">
           <div class="ps-photo" data-reveal="left">
-            <img
+            <img data-media="pastor"
               src="https://images.unsplash.com/photo-1497621122273-f5cfb6065c56?auto=format&fit=crop&q=78&w=1200"
               srcset="
                 https://images.unsplash.com/photo-1497621122273-f5cfb6065c56?auto=format&fit=crop&q=78&w=480   480w,
@@ -756,7 +756,7 @@
               "
               data-local="assets/pastor.webp"
               sizes="(max-width:900px) 100vw, 50vw"
-              alt="Lead Pastor of Manifestation Time Ministries"
+              alt="Pastor Isaac G. Peres, Lead Pastor of Manifestation Time Ministries"
               loading="lazy"
               decoding="async"
             />
@@ -804,11 +804,11 @@
                 ><span class="btn pillbtn white sm">Give now</span>
               </div></a
             >
-            <a class="dcard d-shop" href="#shop" data-link data-reveal="right"
+            <a class="dcard d-shop" href="#" data-store data-reveal="right"
               ><div class="dc-art" id="duoShop"></div>
               <div class="dc-in">
                 <small>Store</small><b>Carry the message with you</b
-                ><span class="btn pillbtn sm">Visit the shop</span>
+                ><span class="btn pillbtn sm">Visit our store</span>
               </div></a
             >
           </div>
@@ -1173,7 +1173,7 @@
 
         <section class="pastor" id="pastor">
           <div class="ps-photo" data-reveal="left">
-            <img
+            <img data-media="pastor"
               src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&q=78&w=1200"
               srcset="
                 https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&q=78&w=480   480w,
@@ -1184,7 +1184,7 @@
               "
               data-local="assets/pastor.webp"
               sizes="(max-width:900px) 100vw, 50vw"
-              alt="Lead Pastor of Manifestation Time Ministries"
+              alt="Pastor Isaac G. Peres, Lead Pastor of Manifestation Time Ministries"
               loading="lazy"
               decoding="async"
             />
@@ -2271,70 +2271,6 @@
         </section>
       </section>
 
-      <!-- ================= SHOP ================= -->
-      <section class="page" data-page="shop">
-        <div
-          class="phero photo"
-          data-bg="photo-1516390118834-21602d501886"
-          style="background-image: url(assets/graduates.webp)"
-        >
-          <div class="rayz" data-speed="0.15"></div>
-          <div class="wrap">
-            <div class="crumb">
-              <a href="#home" data-link>Home</a><span>/</span><span>Shop</span>
-            </div>
-            <h1 class="clip">Take the message beyond the church walls</h1>
-            <p class="lead" data-reveal>
-              Books, resources and merchandise to inspire your faith and share
-              the message.
-            </p>
-          </div>
-          <svg
-            class="hill"
-            viewBox="0 0 1440 90"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M0 55C340 15 700 85 1060 45 1260 22 1380 40 1440 50V90H0Z"
-              fill="var(--bg)"
-            />
-          </svg>
-        </div>
-        <section class="band">
-          <div class="wrap">
-            <div class="shop-cats" id="shopCats" data-reveal></div>
-            <div class="filters">
-              <div
-                class="tabs"
-                data-tabs="shopf"
-                role="tablist"
-                aria-label="Shop categories"
-              ></div>
-              <button class="btn sm cart-btn" id="cartOpen">
-                <svg class="ico"><use href="#i-bag" /></svg>Cart
-                <span class="cart-n" id="cartN">0</span>
-              </button>
-            </div>
-            <div class="prods" id="prods"></div>
-            <p class="note sample">
-              Sample products and prices shown. Replace them with your store
-              items in js/main.js.
-            </p>
-          </div>
-        </section>
-        <section class="band" style="background: var(--surface)">
-          <div class="wrap center" data-reveal>
-            <span class="kicker">Carry the message with you</span>
-            <h2>Something meaningful for you or someone you love</h2>
-            <p class="lead" style="margin: 16px auto 0">
-              Explore our collection and find something meaningful for yourself
-              or someone you love.
-            </p>
-          </div>
-        </section>
-      </section>
-
       <!-- ================= GIVE ================= -->
       <section class="page" data-page="give">
         <div
@@ -2376,106 +2312,14 @@
                   aria-label="Ways to give"
                   data-reveal
                 >
-                  <button role="tab" data-tab="online">Make your giving</button
-                  ><button role="tab" data-tab="bank">Bank transfer</button
+                  <button role="tab" data-tab="bank">Bank transfer</button
                   ><button role="tab" data-tab="other">Other ways</button>
                 </div>
-                <div class="panel" data-panel="online" style="margin-top: 22px">
-                  <form class="form" id="giveForm" novalidate>
-                    <p class="note" style="font-size: 15px">
-                      Select your preferred giving category and follow the
-                      instructions to complete your contribution.
-                    </p>
-                    <div class="fld">
-                      <label for="gFund">Giving category</label
-                      ><select id="gFund">
-                        <option>Offering</option>
-                        <option>Monthly Thanksgiving Offering</option>
-                        <option>Church Project Offering</option>
-                      </select>
-                    </div>
-                    <div class="fld">
-                      <span class="lbl">Choose an amount</span>
-                      <div class="amts" id="amts"></div>
-                    </div>
-                    <div class="fld">
-                      <label for="gAmt">Amount (₦)</label>
-                      <div class="money">
-                        <span>₦</span
-                        ><input
-                          id="gAmt"
-                          inputmode="numeric"
-                          value="10,000"
-                          aria-describedby="gErr"
-                        />
-                      </div>
-                      <span class="err" id="gErr"
-                        >Enter an amount of at least ₦100</span
-                      >
-                    </div>
-                    <div class="fld">
-                      <span class="lbl">Payment method</span>
-                      <div class="seg two-seg" id="pay">
-                        <button
-                          type="button"
-                          aria-pressed="true"
-                          data-v="Online Payment"
-                        >
-                          Online payment</button
-                        ><button
-                          type="button"
-                          aria-pressed="false"
-                          data-v="Bank Transfer"
-                        >
-                          Bank transfer
-                        </button>
-                      </div>
-                    </div>
-                    <div class="row2">
-                      <div class="fld">
-                        <label for="gName">Full name (optional)</label
-                        ><input id="gName" autocomplete="name" />
-                      </div>
-                      <div class="fld">
-                        <label for="gEmail">Email address (optional)</label
-                        ><input
-                          id="gEmail"
-                          type="email"
-                          autocomplete="email"
-                        /><span class="err">Please enter a valid email</span>
-                      </div>
-                    </div>
-                    <div class="fld">
-                      <label for="gPhone">Phone number (optional)</label
-                      ><input
-                        id="gPhone"
-                        type="tel"
-                        autocomplete="tel"
-                        placeholder="+234"
-                      />
-                    </div>
-                    <div class="summary">
-                      <div>
-                        <small
-                          style="color: var(--muted); font-weight: 700"
-                          id="sumLabel"
-                          >Offering</small
-                        >
-                      </div>
-                      <b id="sumAmt">₦10,000</b>
-                    </div>
-                    <button class="btn magnetic" type="submit">
-                      <svg class="ico"><use href="#i-heart" /></svg>Continue to
-                      give
-                    </button>
-                  </form>
-                </div>
                 <div class="panel" data-panel="bank" style="margin-top: 22px">
-                  <div class="bank" data-tilt id="bankCard"></div>
-                  <p class="note" style="margin-top: 14px">
-                    Please use your name and giving category as the transfer
-                    narration, e.g. “Thanksgiving – Ada”.
-                  </p>
+                  <div class="gpanel">
+                    <div class="bank" id="bankCard" aria-live="polite"></div>
+                    <div class="gdetail" id="gDetail"></div>
+                  </div>
                 </div>
                 <div class="panel" data-panel="other" style="margin-top: 22px">
                   <div class="funds">
@@ -2887,8 +2731,7 @@
             </p>
             <h3>Payments</h3>
             <p>
-              Online gifts and shop orders are processed by a secure payment
-              provider. We do not store card details.
+              Store purchases are made on our Selar store, which handles payment and checkout. We do not store card details.
             </p>
             <h3>Your choices</h3>
             <p>
@@ -2899,8 +2742,7 @@
             <p>
               Content on this website, including messages, images and branding,
               belongs to Manifestation Time Ministries and may not be reused
-              commercially without permission. Shop prices and availability may
-              change. Gifts are voluntary contributions to the work of the
+              commercially without permission. Store prices and availability are shown on our Selar store. Gifts are voluntary contributions to the work of the
               ministry.
             </p>
             <p class="note">
@@ -2942,7 +2784,7 @@
               </li>
               <li><a href="#ministries" data-link>Our ministries</a></li>
               <li><a href="#" data-yt>Watch live</a></li>
-              <li><a href="#shop" data-link>Shop</a></li>
+              <li><a href="#" data-store>Shop</a></li>
               <li><a href="#give" data-link>Give</a></li>
               <li><a href="#contact" data-link>Contact us</a></li>
             </ul>
@@ -3010,23 +2852,6 @@
         <use href="#i-up" />
       </svg>
     </button>
-
-    <aside class="cart" id="cart" aria-label="Shopping cart" aria-hidden="true">
-      <div class="cart-head">
-        <h3>Your cart</h3>
-        <button class="round" id="cartClose" aria-label="Close cart">
-          <svg class="ico"><use href="#i-x" /></svg>
-        </button>
-      </div>
-      <div class="cart-items" id="cartItems"></div>
-      <div class="cart-foot">
-        <div class="summary"><span>Subtotal</span><b id="cartTotal">₦0</b></div>
-        <button class="btn" id="checkoutBtn" style="width: 100%">
-          Checkout
-        </button>
-      </div>
-    </aside>
-    <div class="scrim" id="scrim"></div>
 
     <div
       class="lightbox"

@@ -7645,3 +7645,130 @@ img {
   background-size: cover;
   background-position: center;
 }
+
+/* ======== v7 (Dec 2026): no sideways scroll on phones, Selar store icon, bank card, custom media ======== */
+/* 1. Phones: nothing may push the page wider than the screen */
+html{overflow-x:hidden}
+body{overflow-x:clip;max-width:100%}
+@media (max-width:900px){
+  .js [data-reveal=left],.js [data-reveal=right]{transform:translateY(32px)}
+  .js [data-reveal=zoom]{transform:scale(.96)}
+}
+img,video,svg,iframe{max-width:100%}
+
+/* 3. Store icon (opens Selar) with a gentle blink so it's easy to spot */
+.hdr-store{position:relative;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:inherit;text-decoration:none;transition:background .3s}
+.hdr-store:hover{background:rgba(245,236,223,.1)}
+.hdr-store .ico{width:23px;height:23px;animation:bagBlink 2.4s ease-in-out infinite}
+.store-ping{position:absolute;top:8px;right:7px;width:10px;height:10px;border-radius:50%;background:#d9a25f;border:2px solid #120d09;animation:storePing 1.6s ease-out infinite}
+@keyframes storePing{0%{box-shadow:0 0 0 0 rgba(217,162,95,.8)}75%{box-shadow:0 0 0 11px rgba(217,162,95,0)}100%{box-shadow:0 0 0 0 rgba(217,162,95,0)}}
+@keyframes bagBlink{0%,100%{opacity:1}50%{opacity:.5}}
+@media (min-width:1241px){.hdr-store{display:none}}
+
+/* 4. Give: realistic bank card that keeps card proportions at every size */
+.bank{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(8px,2.2vw,16px);width:100%;max-width:520px;aspect-ratio:1.586/1;padding:clamp(18px,4.8vw,30px);border-radius:clamp(16px,3.8vw,24px);background:linear-gradient(135deg,#3d2a18 0%,#1b130c 46%,#4b321b 100%);color:#f5ecdf;overflow:hidden;isolation:isolate;box-shadow:0 30px 60px -28px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08)}
+.bank::before{content:"";position:absolute;z-index:-1;width:120%;height:120%;right:-55%;top:-60%;border-radius:50%;background:radial-gradient(circle,rgba(217,162,95,.42),transparent 62%)}
+.bank::after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px)}
+.bank small{display:block;font:600 10px/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin:0 0 4px}
+.bk-row1{display:flex;justify-content:space-between;align-items:center}
+.bk-label{font:700 11px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.bk-mark{width:clamp(30px,8vw,40px);height:clamp(30px,8vw,40px)}
+.bk-row2{display:flex;align-items:center;gap:10px}
+.bk-chip{width:clamp(38px,10vw,50px);height:auto}
+.bk-wave{width:clamp(18px,5vw,24px);height:auto;opacity:.75}
+.bank .num{font:500 clamp(21px,6.4vw,32px)/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:.09em;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap}
+.bank .num.bk-empty{font-size:clamp(15px,4.4vw,20px);letter-spacing:.02em;white-space:normal;opacity:.85}
+.bk-row3{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.bk-who{min-width:0}
+.bk-who b{display:block;font:600 clamp(12px,3.4vw,15px)/1.25 "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:.05em;overflow-wrap:anywhere}
+.bank .bk-bank{margin:5px 0 0;opacity:.75;letter-spacing:.08em}
+.bank .copy{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:rgba(245,236,223,.15);color:#f5ecdf;font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:background .3s}
+.bank .copy:hover{background:#d9a25f;color:#1c140e}
+.bank .copy .ico{width:16px;height:16px}
+.bk-tip{margin:14px 0 0;color:var(--muted);font-size:14px;max-width:520px}
+.bk-tip b{color:var(--ink)}
+@media (max-width:380px){.bank .copy span{display:none}.bank .copy{width:40px;padding:0;justify-content:center}}
+@media (max-width:900px){.givebox>div{display:flex;flex-direction:column;align-items:stretch}.bank{max-width:none}}
+
+/* 5. Custom photos/videos placed in the slots */
+.fl video{width:100%;height:100%;object-fit:cover;display:block}
+.ps-photo video{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.ma>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(.6) brightness(.7);transition:filter .8s}
+.ma.on>video{filter:none}
+.mr-img video,.cr-th video,.opt-im video{width:100%;height:100%;object-fit:cover;display:block}
+.cfloat video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ps-name{display:inline-block;font-size:clamp(17px,1.6vw,20px);letter-spacing:.06em;margin-bottom:2px}
+@media (prefers-reduced-motion:reduce){.hdr-store .ico,.store-ping{animation:none}}
+/* bank card — final, self-contained (overrides earlier versions) */
+.givebox .bank{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:clamp(8px,2vw,14px);width:100%;max-width:520px;min-height:0;aspect-ratio:auto;padding:clamp(18px,4.8vw,28px);border-radius:clamp(16px,3.8vw,22px);background:radial-gradient(120% 90% at 100% 0%,rgba(217,162,95,.38),transparent 55%),linear-gradient(135deg,#3d2a18 0%,#1b130c 50%,#4b321b 100%);color:#f5ecdf;overflow:visible;clip-path:inset(0 round clamp(16px,3.8vw,22px));text-align:left;transform-style:flat;box-shadow:none;filter:drop-shadow(0 24px 34px rgba(0,0,0,.55))}
+.givebox .bank::before,.givebox .bank::after{content:none;display:none}
+.givebox .bank{min-height:calc(min(100%,520px) / 1.586)}
+@supports (aspect-ratio:1){.givebox .bank{min-height:0}.givebox .bank:not(:has(.bk-empty)){aspect-ratio:1.586/1}}
+.givebox .bank .num{margin:0;text-align:left}
+.givebox .bank .bk-num-wrap{align-self:center}
+.givebox .bank .bk-row3{align-self:end}
+@media (max-width:420px){.givebox .bank{gap:8px}.givebox .bank .bk-chip{width:38px}.givebox .bank .bk-mark{width:30px;height:30px}}
+.givebox .bank{grid-template-columns:minmax(0,1fr)}
+
+/* ======== v8: three giving categories, each with its own card + link ======== */
+a.gcat{text-decoration:none;color:var(--ink);position:relative}
+.gcat-url{margin-top:auto;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);letter-spacing:.02em;padding:7px 10px;border-radius:8px;background:rgba(245,236,223,.06)}
+.gcat.on .gcat-url{color:#1c140e;background:#d9a25f}
+.gcat.g-offering.on{border-color:#d9a25f;box-shadow:0 0 0 3px rgba(217,162,95,.22)}
+.gcat.g-thanksgiving.on{border-color:#f1dcb2;box-shadow:0 0 0 3px rgba(241,220,178,.2)}
+.gcat.g-thanksgiving .opt-ic{background:#f1dcb2;color:#2a1c10;border-color:#f1dcb2}
+.gcat.g-project.on{border-color:#b9824a;box-shadow:0 0 0 3px rgba(185,130,74,.25)}
+.gcat.g-project .opt-ic{background:#0f0c0a;color:#d9a25f;border-color:#3a2c20}
+.gcat.on::after{content:"";position:absolute;left:50%;bottom:-9px;width:16px;height:16px;background:inherit;border-right:1.5px solid;border-bottom:1.5px solid;border-color:inherit;transform:translateX(-50%) rotate(45deg)}
+@media (max-width:900px){.gcat.on::after{display:none}}
+
+.gpanel{display:grid;gap:18px}
+.gdetail{padding:clamp(18px,3vw,26px);border-radius:var(--radius);background:var(--surface2);border:1px solid var(--line)}
+.gdetail h3{font-size:clamp(22px,2.4vw,28px);margin:0 0 6px}
+.gd-desc{color:var(--muted);margin:0 0 14px}
+.gd-points{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.gd-points li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.gd-points .ico{flex:none;width:18px;height:18px;color:#d9a25f;margin-top:2px}
+.gd-nar{margin:0 0 14px;font-size:15px;color:var(--muted)}
+.gd-nar b{color:var(--ink)}
+.gd-verse{margin:0 0 18px;padding-left:14px;border-left:2px solid #d9a25f;font-style:italic;color:var(--ink);font-size:16px;line-height:1.55}
+.gd-verse cite{display:block;margin-top:6px;font-style:normal;font-weight:700;font-size:13px;color:var(--muted)}
+.gd-link{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 12px 12px 16px;border-radius:14px;background:rgba(217,162,95,.08);border:1px dashed rgba(217,162,95,.45)}
+.gd-link small{display:block;font:700 10px/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.gd-link b{font:600 14px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.gd-link span{min-width:0}
+.gd-link .copy{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:#d9a25f;color:#1c140e;font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.gd-link .copy .ico{width:16px;height:16px}
+
+/* card themes */
+.givebox .bank.bk-offering{background:radial-gradient(120% 90% at 100% 0%,rgba(217,162,95,.38),transparent 55%),linear-gradient(135deg,#3d2a18 0%,#1b130c 50%,#4b321b 100%);color:#f5ecdf}
+.givebox .bank.bk-thanksgiving{background:radial-gradient(110% 90% at 0% 0%,rgba(255,255,255,.55),transparent 50%),radial-gradient(90% 80% at 100% 100%,rgba(185,130,74,.35),transparent 60%),linear-gradient(135deg,#fbf0dc 0%,#efd8ab 55%,#e2c28a 100%);color:#2a1c10}
+.givebox .bank.bk-thanksgiving .copy{background:rgba(42,28,16,.12);color:#2a1c10}
+.givebox .bank.bk-thanksgiving .copy:hover{background:#2a1c10;color:#f5ecdf}
+.givebox .bank.bk-thanksgiving .bk-mark{filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.givebox .bank.bk-project{background:repeating-linear-gradient(0deg,rgba(217,162,95,.07) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(217,162,95,.07) 0 1px,transparent 1px 22px),radial-gradient(100% 80% at 100% 0%,rgba(185,130,74,.35),transparent 55%),linear-gradient(135deg,#26211c 0%,#100d0a 60%,#1d1712 100%);color:#efe4d4}
+.givebox .bank.bk-project .bk-label{color:#d9a25f}
+.bank.swap{animation:cardSwap .7s cubic-bezier(.22,1,.36,1)}
+@keyframes cardSwap{0%{transform:perspective(900px) rotateY(-14deg) translateX(-12px);opacity:.2}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.bank.swap{animation:none}}
+.gcat-short{display:none}
+@media (max-width:600px){
+  .gcats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .gcat{flex-direction:column!important;align-items:center!important;text-align:center;gap:8px!important;padding:14px 8px!important}
+  .gcat>b:not(.gcat-short),.gcat p,.gcat .gcat-url{display:none}
+  .gcat-short{display:block;font:600 13px/1.2 "Plus Jakarta Sans",sans-serif}
+  .gcat .opt-ic{width:40px;height:40px}
+}
+@media (max-width:600px){.gcats .gcat .gcat-short{font:600 13px/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:0;text-transform:none;max-width:100%;overflow-wrap:anywhere}}
+
+/* ======== v9: Connect form links ======== */
+.cf-link{margin-top:22px}
+#connectForms .panel{scroll-margin-top:96px}
+@media (max-width:900px){
+  #connectForms [data-tabs=cf]{position:sticky;top:76px;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 24px -16px rgba(0,0,0,.6)}
+  #connectForms .panel{scroll-margin-top:150px}
+  .cf-link{margin:18px 0 4px}
+}
+@media (max-width:900px){#connectForms [data-tabs=cf]{transition:top .4s var(--ease)}body.hdr-hidden #connectForms [data-tabs=cf]{top:8px}}
+.fwrap>.cf-link{grid-column:1;align-self:start;margin-top:0}
+@media (max-width:900px){.fwrap>.cf-link{margin-top:6px}}
