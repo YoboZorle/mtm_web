@@ -6,8 +6,8 @@
 {
   const CONFIG = {
     pastorName: "Pastor Isaac G. Peres", // shown in the Lead Pastor section
-    selarStore: "", // your Selar store link, e.g. "https://selar.com/m/yourstore" — every Shop link and the bag icon open it
-    youtube: "", // channel URL, e.g. 'https://www.youtube.com/@yourchannel' — Watch live opens <channel>/live
+    selarStore: "https://selar.com/m/isaacperes", // your Selar store link, e.g. "https://selar.com/m/yourstore" — every Shop link and the bag icon open it
+    youtube: "www.youtube.com/@peresisaac3760", // channel URL, e.g. 'https://www.youtube.com/@yourchannel' — Watch live opens <channel>/live
     x: "", // X (Twitter) profile URL
     youtubeLiveEmbed: "", // e.g. 'https://www.youtube.com/embed/live_stream?channel=UCxxxx'
     facebook: "https://www.facebook.com/manifestationtimeministries/",
@@ -22,25 +22,43 @@
       children: "",
       media: "",
     },
-    siteUrl: "", // your live address, e.g. "https://manifestationtime.org" — used for the shareable giving links
+    siteUrl: "https://joinmtm.org", // your live address, e.g. "https://manifestationtime.org" — used for the shareable giving links
     // GIVING — each category has its own card, bank account and link (website.com/give/<slug>)
     giving: {
       offering: {
         title: "Offering",
         label: "Offering",
         desc: "Give towards the ongoing work and activities of the ministry.",
-        points: ["Weekly services and programmes", "Outreach and evangelism", "The day-to-day work of the ministry"],
-        verse: ["Every man according as he purposeth in his heart, so let him give… for God loveth a cheerful giver.", "2 Corinthians 9:7"],
+        points: [
+          "Weekly services and programmes",
+          "Outreach and evangelism",
+          "The day-to-day work of the ministry",
+        ],
+        verse: [
+          "Every man according as he purposeth in his heart, so let him give… for God loveth a cheerful giver.",
+          "2 Corinthians 9:7",
+        ],
         narration: "Offering",
         icon: "i-heart",
-        bank: { name: "", accountName: "", accountNumber: "" },
+        bank: {
+          name: "Manifestation Time Ministries",
+          accountName: "83728938283",
+          accountNumber: "Manifestation Time Ministries",
+        },
       },
       thanksgiving: {
         title: "Monthly Thanksgiving Offering",
         label: "Monthly Thanksgiving",
         desc: "A dedicated expression of gratitude and thanksgiving to God.",
-        points: ["Give in gratitude for God's faithfulness", "Celebrate what He has done for you and your family", "A monthly act of thanksgiving and worship"],
-        verse: ["Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.", "Psalm 100:4"],
+        points: [
+          "Give in gratitude for God's faithfulness",
+          "Celebrate what He has done for you and your family",
+          "A monthly act of thanksgiving and worship",
+        ],
+        verse: [
+          "Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.",
+          "Psalm 100:4",
+        ],
         narration: "Thanksgiving",
         icon: "i-star",
         bank: { name: "", accountName: "", accountNumber: "" },
@@ -49,8 +67,15 @@
         title: "Church Project Offering",
         label: "Church Project",
         desc: "Contribute towards designated church development projects and initiatives.",
-        points: ["Designated church development projects", "Building and facilities", "Special ministry initiatives"],
-        verse: ["The God of heaven, he will prosper us; therefore we his servants will arise and build.", "Nehemiah 2:20"],
+        points: [
+          "Designated church development projects",
+          "Building and facilities",
+          "Special ministry initiatives",
+        ],
+        verse: [
+          "The God of heaven, he will prosper us; therefore we his servants will arise and build.",
+          "Nehemiah 2:20",
+        ],
         narration: "Project",
         icon: "i-home",
         bank: { name: "", accountName: "", accountNumber: "" },
@@ -156,7 +181,14 @@
   const MEDIA = {
     pastor: "", // OUR LEAD PASTOR photo (home page and About page)
     welcome: ["", "", "", ""], // WELCOME HOME: the 4 floating images (top-left, top-right, bottom-left, bottom-right)
-    nextSteps: { first: "", member: "", prayer: "", join: "", counsel: "", wa: "" }, // NEXT STEPS rows + hover image: First timer, Become a member, Prayer request, Join a ministry, Counselling, WhatsApp
+    nextSteps: {
+      first: "",
+      member: "",
+      prayer: "",
+      join: "",
+      counsel: "",
+      wa: "",
+    }, // NEXT STEPS rows + hover image: First timer, Become a member, Prayer request, Join a ministry, Counselling, WhatsApp
     ministries: { women: "", youth: "", men: "", children: "", media: "" }, // OUR MINISTRIES panels (home) + Ministries page
   };
   const isVid = (s) => /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(s || "");
@@ -168,17 +200,21 @@
   const picOr = (custom, n, alt = "", sizes) =>
     custom ? mediaTag(custom, alt, U(n, 1200)) : pic(n, alt, sizes);
   // custom video that fails to load -> swap in the fallback photo
-  addEventListener("error", (e) => {
-    const v = e.target;
-    if (v && v.tagName === "VIDEO" && v.dataset.fallback && !v.dataset.fb) {
-      v.dataset.fb = 1;
-      const im = new Image();
-      im.className = v.className;
-      im.alt = v.getAttribute("aria-label") || "";
-      im.src = v.dataset.fallback;
-      v.replaceWith(im);
-    }
-  }, true);
+  addEventListener(
+    "error",
+    (e) => {
+      const v = e.target;
+      if (v && v.tagName === "VIDEO" && v.dataset.fallback && !v.dataset.fb) {
+        v.dataset.fb = 1;
+        const im = new Image();
+        im.className = v.className;
+        im.alt = v.getAttribute("aria-label") || "";
+        im.src = v.dataset.fallback;
+        v.replaceWith(im);
+      }
+    },
+    true,
+  );
 
   /* ---------------- Data ---------------- */
   const verses = [
@@ -592,7 +628,10 @@
       fimg = $("img", fl),
       list = $("#homeOpts");
     const fvid = document.createElement("video");
-    fvid.muted = true; fvid.loop = true; fvid.playsInline = true; fvid.hidden = true;
+    fvid.muted = true;
+    fvid.loop = true;
+    fvid.playsInline = true;
+    fvid.hidden = true;
     fl.appendChild(fvid);
     let fx = 0,
       fy = 0,
@@ -607,12 +646,18 @@
         if (fimg.dataset.cur !== key) {
           fimg.dataset.cur = key;
           if (isVid(r.dataset.custom)) {
-            fimg.hidden = true; fvid.hidden = false;
-            fvid.src = r.dataset.custom; fvid.play()?.catch(() => {});
+            fimg.hidden = true;
+            fvid.hidden = false;
+            fvid.src = r.dataset.custom;
+            fvid.play()?.catch(() => {});
           } else {
-            fvid.pause(); fvid.hidden = true; fimg.hidden = false;
+            fvid.pause();
+            fvid.hidden = true;
+            fimg.hidden = false;
             delete fimg.dataset.fb;
-            fimg.dataset.local = r.dataset.custom ? IMG(r.dataset.img, 1) : "assets/friends.webp";
+            fimg.dataset.local = r.dataset.custom
+              ? IMG(r.dataset.img, 1)
+              : "assets/friends.webp";
             fimg.src = r.dataset.custom || IMG(r.dataset.img, 1);
           }
         }
@@ -664,15 +709,36 @@
   function applyCustom(el, src) {
     if (!el || !src) return;
     const t = document.createElement("template");
-    t.innerHTML = mediaTag(src, el.getAttribute("alt") || "", el.currentSrc || el.src, el.loading === "eager" ? "" : "");
+    t.innerHTML = mediaTag(
+      src,
+      el.getAttribute("alt") || "",
+      el.currentSrc || el.src,
+      el.loading === "eager" ? "" : "",
+    );
     const n = t.content.firstElementChild;
     el.replaceWith(n);
   }
   $$('[data-media="pastor"]').forEach((el) => applyCustom(el, MEDIA.pastor));
-  MEDIA.welcome.forEach((src, i) => applyCustom($(`[data-media="welcome-${i + 1}"]`), src));
+  MEDIA.welcome.forEach((src, i) =>
+    applyCustom($(`[data-media="welcome-${i + 1}"]`), src),
+  );
   // custom videos play only while on screen
-  const cmIO = new IntersectionObserver((es) => es.forEach((en) => (en.isIntersecting ? en.target.play()?.catch(() => {}) : en.target.pause())), { rootMargin: "100px" });
-  const watchCm = () => $$("video[data-cm-video]").forEach((v) => { if (!v.dataset.w) { v.dataset.w = 1; cmIO.observe(v); } });
+  const cmIO = new IntersectionObserver(
+    (es) =>
+      es.forEach((en) =>
+        en.isIntersecting
+          ? en.target.play()?.catch(() => {})
+          : en.target.pause(),
+      ),
+    { rootMargin: "100px" },
+  );
+  const watchCm = () =>
+    $$("video[data-cm-video]").forEach((v) => {
+      if (!v.dataset.w) {
+        v.dataset.w = 1;
+        cmIO.observe(v);
+      }
+    });
 
   if (CONFIG.pastorName)
     $$("[data-pastor-name], .ps-role").forEach(
@@ -806,22 +872,50 @@
 
   // Shop links -> Selar store (new tab). No link yet -> friendly message.
   $$("[data-store]").forEach((a) => {
-    if (CONFIG.selarStore) { a.href = CONFIG.selarStore; a.target = "_blank"; a.rel = "noopener"; }
-    else a.addEventListener("click", (e) => { e.preventDefault(); toast("Our Selar store link is coming soon."); });
+    if (CONFIG.selarStore) {
+      a.href = CONFIG.selarStore;
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        toast("Our Selar store link is coming soon.");
+      });
   });
 
   // ---------- Give: three categories, each with its own card, account and link ----------
   const GIVE_ORDER = ["offering", "thanksgiving", "project"];
   const GIVE = CONFIG.giving;
   // pretty links (/give/offering) on a real web address; #give-offering in previews and local files
-  const PRETTY = /^https?:$/.test(location.protocol) && !/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
+  const PRETTY =
+    /^https?:$/.test(location.protocol) &&
+    !/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
   const GIVE_PATH = /^(.*\/)give\/(offering|thanksgiving|project)\/?$/;
-  const CONNECT_PATH = /^(.*\/)connect\/(first-timer|membership|join|prayer|counselling)\/?$/;
-  const BASE = (location.pathname.match(GIVE_PATH) || location.pathname.match(CONNECT_PATH) || [, location.pathname.replace(/[^/]*$/, "")])[1];
+  const CONNECT_PATH =
+    /^(.*\/)connect\/(first-timer|membership|join|prayer|counselling)\/?$/;
+  const BASE = (location.pathname.match(GIVE_PATH) ||
+    location.pathname.match(CONNECT_PATH) || [
+      ,
+      location.pathname.replace(/[^/]*$/, ""),
+    ])[1];
   // Connect forms: link slug <-> form tab
-  const CF = { "first-timer": "first", membership: "member", join: "join", prayer: "prayer", counselling: "counsel" };
-  const CF_SLUG = Object.fromEntries(Object.entries(CF).map(([s, t]) => [t, s]));
-  const CF_TITLE = { first: "First Timer Registration", member: "Become a Member", join: "Join a Ministry", prayer: "Prayer Request", counsel: "Counselling" };
+  const CF = {
+    "first-timer": "first",
+    membership: "member",
+    join: "join",
+    prayer: "prayer",
+    counselling: "counsel",
+  };
+  const CF_SLUG = Object.fromEntries(
+    Object.entries(CF).map(([s, t]) => [t, s]),
+  );
+  const CF_TITLE = {
+    first: "First Timer Registration",
+    member: "Become a Member",
+    join: "Join a Ministry",
+    prayer: "Prayer Request",
+    counsel: "Counselling",
+  };
   const connectUrl = (slug) =>
     CONFIG.siteUrl
       ? CONFIG.siteUrl.replace(/\/$/, "") + "/connect/" + slug
@@ -841,11 +935,19 @@
   }).join("");
   let giveSlug = "offering";
   function renderGive(slug, animate) {
-    const g = GIVE[slug]; if (!g) return;
+    const g = GIVE[slug];
+    if (!g) return;
     giveSlug = slug;
-    const B = g.bank || {}, acct = (B.accountNumber || "").replace(/\s/g, "");
-    const acctFmt = acct ? acct.replace(/^(\d{3})(\d{3})(\d+)$/, "$1 $2 $3") : "";
-    $$(".gcat").forEach((x) => { const on = x.dataset.gcat === slug; x.classList.toggle("on", on); x.setAttribute("aria-current", on ? "true" : "false"); });
+    const B = g.bank || {},
+      acct = (B.accountNumber || "").replace(/\s/g, "");
+    const acctFmt = acct
+      ? acct.replace(/^(\d{3})(\d{3})(\d+)$/, "$1 $2 $3")
+      : "";
+    $$(".gcat").forEach((x) => {
+      const on = x.dataset.gcat === slug;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-current", on ? "true" : "false");
+    });
     const card = $("#bankCard");
     card.className = `bank bk-${slug}`;
     card.innerHTML = `
@@ -854,12 +956,17 @@
     <div class="bk-num-wrap"><small>Account number</small><div class="num${acct ? "" : " bk-empty"}">${acct ? esc(acctFmt) : "Account number coming soon"}</div></div>
     <div class="bk-row3"><div class="bk-who"><small>Account name</small><b>${esc(B.accountName || "Manifestation Time Ministries")}</b><small class="bk-bank">${esc(B.name || "Bank name to be added")}</small></div>
       <button class="copy" data-copy="${esc(acct)}" aria-label="Copy ${esc(g.label)} account number"><svg class="ico"><use href="#i-copy"/></svg><span>Copy</span></button></div>`;
-    $("#gDetail").innerHTML = `<h3>${esc(g.title)}</h3><p class="gd-desc">${esc(g.desc)}</p>
+    $("#gDetail").innerHTML =
+      `<h3>${esc(g.title)}</h3><p class="gd-desc">${esc(g.desc)}</p>
       <ul class="gd-points">${g.points.map((p) => `<li><svg class="ico"><use href="#i-check"/></svg>${esc(p)}</li>`).join("")}</ul>
       <p class="gd-nar">Transfer narration: <b>${esc(g.narration)} – your name</b></p>
       <blockquote class="gd-verse">“${esc(g.verse[0])}”<cite>${esc(g.verse[1])}</cite></blockquote>
       <div class="gd-link"><span><small>Share this giving link</small><b>${esc(giveUrl(slug).replace(/^https?:\/\//, ""))}</b></span><button class="copy" data-copy-link="${esc(giveUrl(slug))}"><svg class="ico"><use href="#i-copy"/></svg><span>Copy link</span></button></div>`;
-    if (animate && !reduce) { card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap"); }
+    if (animate && !reduce) {
+      card.classList.remove("swap");
+      void card.offsetWidth;
+      card.classList.add("swap");
+    }
     document.title = `${g.title} · Manifestation Time Ministries`;
   }
   renderGive("offering");
@@ -971,14 +1078,23 @@
   // phones: switching forms from the sticky bar brings the new form into view
   $("[data-tabs=cf]").addEventListener("click", (e) => {
     if (!e.target.closest("[role=tab]") || innerWidth >= 900) return;
-    setTimeout(() => $("#connectForms .panel.on")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 30);
+    setTimeout(
+      () =>
+        $("#connectForms .panel.on")?.scrollIntoView({
+          behavior: reduce ? "auto" : "smooth",
+          block: "start",
+        }),
+      30,
+    );
   });
   $("[data-tabs=cf]").addEventListener("tab", (e) => {
     if (current !== "connect") return;
     const slug = CF_SLUG[e.detail];
     if (!slug) return;
     const url = urlFor(slug);
-    try { history.replaceState(null, "", url); } catch (err) {}
+    try {
+      history.replaceState(null, "", url);
+    } catch (err) {}
     document.title = `${CF_TITLE[e.detail]} · Manifestation Time Ministries`;
   });
 
@@ -1034,7 +1150,9 @@
   if (!allowVideo) vToggle.classList.add("paused");
   vToggle.addEventListener("click", () => {
     if (!heroVideo.src)
-      heroVideo.src = LA(small() ? "assets/hero-480.mp4" : "assets/hero-720.mp4");
+      heroVideo.src = LA(
+        small() ? "assets/hero-480.mp4" : "assets/hero-720.mp4",
+      );
     setV(heroVideo.paused);
   });
   const vidIO = new IntersectionObserver(
@@ -1185,7 +1303,8 @@
   }
   function resolve(hash) {
     const gm = hash.match(/^give-(offering|thanksgiving|project)$/);
-    if (gm) return { page: "give", cat: gm[1], tab: [$("[data-tabs=give]"), "bank"] };
+    if (gm)
+      return { page: "give", cat: gm[1], tab: [$("[data-tabs=give]"), "bank"] };
     if (ALIAS[hash]) {
       const [p, tab, sec] = ALIAS[hash];
       return {
@@ -1198,12 +1317,20 @@
   }
   function afterShow(r) {
     if (r.tab) setTab(r.tab[0], r.tab[1]);
-    if (r.page === "connect" && r.tab) document.title = `${CF_TITLE[r.tab[1]]} · Manifestation Time Ministries`;
+    if (r.page === "connect" && r.tab)
+      document.title = `${CF_TITLE[r.tab[1]]} · Manifestation Time Ministries`;
     if (r.page === "give") {
       const changed = !!r.cat && r.cat !== r.prevCat;
       renderGive(r.cat || giveSlug, changed);
       if (r.cat && innerWidth < 900 && (changed || r.prevCat === undefined))
-        setTimeout(() => $("#bankCard").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 120);
+        setTimeout(
+          () =>
+            $("#bankCard").scrollIntoView({
+              behavior: reduce ? "auto" : "smooth",
+              block: "center",
+            }),
+          120,
+        );
     }
     if (r.ministry) {
       const s = $("#jnMin");
@@ -1211,7 +1338,10 @@
     }
     if (r.scroll)
       setTimeout(() => {
-        const el = r.scroll === "connectForms" ? $("#connectForms .panel.on") || document.getElementById(r.scroll) : document.getElementById(r.scroll);
+        const el =
+          r.scroll === "connectForms"
+            ? $("#connectForms .panel.on") || document.getElementById(r.scroll)
+            : document.getElementById(r.scroll);
         if (el)
           el.scrollIntoView({
             behavior: reduce ? "auto" : "smooth",
@@ -1249,7 +1379,11 @@
     if (busy && hash === target) return;
     target = hash;
     const url = urlFor(hash);
-    if (push && location.pathname + location.hash !== new URL(url, location.href).pathname + new URL(url, location.href).hash) {
+    if (
+      push &&
+      location.pathname + location.hash !==
+        new URL(url, location.href).pathname + new URL(url, location.href).hash
+    ) {
       try {
         history.pushState(null, "", url);
       } catch (e) {
@@ -1340,7 +1474,10 @@
         !document.body.classList.contains("menu-open"),
     );
     if (y < lastY - 4 || y < 500) hdr.classList.remove("hide");
-    document.body.classList.toggle("hdr-hidden", hdr.classList.contains("hide"));
+    document.body.classList.toggle(
+      "hdr-hidden",
+      hdr.classList.contains("hide"),
+    );
     lastY = y;
     prog.style.transform = `scaleX(${k})`;
     totop.classList.toggle("on", y > 700);
@@ -1736,8 +1873,12 @@
   document.addEventListener("click", async (e) => {
     const l = e.target.closest("[data-copy-link]");
     if (!l) return;
-    try { await navigator.clipboard.writeText(l.dataset.copyLink); toast("Link copied"); }
-    catch (err) { toast(l.dataset.copyLink); }
+    try {
+      await navigator.clipboard.writeText(l.dataset.copyLink);
+      toast("Link copied");
+    } catch (err) {
+      toast(l.dataset.copyLink);
+    }
   });
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-copy]");
@@ -1799,7 +1940,7 @@
     if (e.key === "Escape") {
       closeModal();
       closeMenu();
-      }
+    }
   });
 
   /* ---------------- Boot ---------------- */
