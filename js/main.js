@@ -179,7 +179,7 @@
      Videos: .mp4 or .webm (muted, 10–20 seconds, under 8 MB plays smoothly)
      ================================================================ */
   const MEDIA = {
-    pastor: "", // OUR LEAD PASTOR photo (home page and About page)
+    pastor: "assets/custom/pastor.jpg", // OUR LEAD PASTOR photo (home page and About page)
     welcome: ["", "", "", ""], // WELCOME HOME: the 4 floating images (top-left, top-right, bottom-left, bottom-right)
     nextSteps: {
       first: "",
