@@ -189,7 +189,7 @@
       counsel: "",
       wa: "",
     }, // NEXT STEPS rows + hover image: First timer, Become a member, Prayer request, Join a ministry, Counselling, WhatsApp
-    ministries: { women: "", youth: "", men: "", children: "", media: "" }, // OUR MINISTRIES panels (home) + Ministries page
+    ministries: { women: "", youth: "assets/custom/youths.jpg", men: "assets/custom/men.jpg", children: "assets/custom/children.jpg", media: "" }, // OUR MINISTRIES panels (home) + Ministries page
   };
   const isVid = (s) => /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(s || "");
   // a custom photo or video; if the file can't load, the original stock photo shows instead
