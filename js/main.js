@@ -183,8 +183,8 @@
     welcome: ["", "", "", ""], // WELCOME HOME: the 4 floating images (top-left, top-right, bottom-left, bottom-right)
     nextSteps: {
       first: "assets/custom/first_timer.jpeg",
-      member: "",
-      prayer: "",
+      member: "assets/custom/member.jpg",
+      prayer: "assets/custom/prayer.jpg",
       join: "",
       counsel: "",
       wa: "",
