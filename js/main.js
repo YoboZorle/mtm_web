@@ -983,7 +983,7 @@
   const chip = `<svg class="bk-chip" viewBox="0 0 46 34" aria-hidden="true"><rect x="1" y="1" width="44" height="32" rx="7" fill="url(#bkGold)" stroke="rgba(0,0,0,.25)"/><path d="M1 12h14M1 22h14M31 12h14M31 22h14M15 1v32M31 1v32M15 17h16" stroke="rgba(60,40,10,.45)" stroke-width="1.2" fill="none"/><defs><linearGradient id="bkGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5dca6"/><stop offset=".5" stop-color="#d9a25f"/><stop offset="1" stop-color="#f1d3a1"/></linearGradient></defs></svg><svg class="bk-wave" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a7 7 0 0 1 0 10M12 4.5a11 11 0 0 1 0 15M16 2a15 15 0 0 1 0 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
   $("#gcats").innerHTML = GIVE_ORDER.map((slug, i) => {
     const g = GIVE[slug];
-    return `<a class="gcat g-${slug}${i ? "" : " on"}" href="#give-${slug}" data-link data-gcat="${slug}" data-reveal style="--d:${i * 0.08}s"><span class="opt-ic"><svg class="ico"><use href="#${g.icon}"/></svg></span><b>${esc(g.title)}</b><b class="gcat-short">${esc(g.label.replace("Monthly ", ""))}</b><p>${esc(g.desc)}</p><span class="gcat-url">/give/${slug}</span></a>`;
+    return `<a class="gcat g-${slug}${i ? "" : " on"}" href="#give-${slug}" data-link data-gcat="${slug}" data-reveal style="--d:${i * 0.08}s"><span class="opt-ic"><svg class="ico"><use href="#${g.icon}"/></svg></span><b>${esc(g.title)}</b><b class="gcat-short">${esc(g.label.replace("Monthly ", ""))}</b><p>${esc(g.desc)}</p></a>`;
   }).join("");
   let giveSlug = "offering";
   function renderGive(slug, animate) {
