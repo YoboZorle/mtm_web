@@ -7772,3 +7772,13 @@ a.gcat{text-decoration:none;color:var(--ink);position:relative}
 @media (max-width:900px){#connectForms [data-tabs=cf]{transition:top .4s var(--ease)}body.hdr-hidden #connectForms [data-tabs=cf]{top:8px}}
 .fwrap>.cf-link{grid-column:1;align-self:start;margin-top:0}
 @media (max-width:900px){.fwrap>.cf-link{margin-top:6px}}
+
+/* v10 — scripture reference on the home quote tile */
+.gt-quote p small {
+  display: block;
+  margin-top: 0.7em;
+  font-size: 0.62em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}

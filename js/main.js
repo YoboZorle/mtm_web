@@ -7,7 +7,7 @@
   const CONFIG = {
     pastorName: "Pastor Isaac G. Peres", // shown in the Lead Pastor section
     selarStore: "https://selar.com/m/isaacperes", // your Selar store link, e.g. "https://selar.com/m/yourstore" — every Shop link and the bag icon open it
-    youtube: "www.youtube.com/@peresisaac3760", // channel URL, e.g. 'https://www.youtube.com/@yourchannel' — Watch live opens <channel>/live
+    youtube: "https://www.youtube.com/@peresisaac3760", // channel URL, e.g. 'https://www.youtube.com/@yourchannel' — Watch live opens <channel>/live
     x: "", // X (Twitter) profile URL
     youtubeLiveEmbed: "", // e.g. 'https://www.youtube.com/embed/live_stream?channel=UCxxxx'
     facebook: "https://www.facebook.com/manifestationtimeministries/",
@@ -18,7 +18,7 @@
     ministryWhatsApp: {
       women: "",
       youth: "https://chat.whatsapp.com/A1rmWqxJ9kv8NwQid5ie9s?s=cl&p=i&iam=2",
-      men: " https://chat.whatsapp.com/Csh4VOxpDZM4G3AtvmcBBj?s=cl&p=i&iam=2",
+      men: "https://chat.whatsapp.com/Csh4VOxpDZM4G3AtvmcBBj?s=cl&p=i&iam=2",
       children: "",
       media: "",
     },
@@ -41,9 +41,9 @@
         narration: "Offering",
         icon: "i-heart",
         bank: {
-          name: "Manifestation Time Ministries",
-          accountName: "83728938283",
-          accountNumber: "Manifestation Time Ministries",
+          name: "", // bank name, e.g. "Zenith Bank"
+          accountName: "Manifestation Time Ministries",
+          accountNumber: "83728938283",
         },
       },
       thanksgiving: {
@@ -308,6 +308,7 @@
       img: "photo-1593678820334-91d5f99be314",
       t: "First timer",
       d: "Worshipped with us for the first time? We would love to know you better.",
+      h: "New here? Tell us your name and we'll say hello properly.",
     },
     {
       id: "member",
@@ -316,6 +317,7 @@
       img: "photo-1686354714602-e45b401b327b",
       t: "Become a member",
       d: "Make Manifestation Time Ministries your church family.",
+      h: "Ready to call this church home? Start your membership.",
     },
     {
       id: "prayer",
@@ -324,6 +326,7 @@
       img: "photo-1740761026468-f0481e8431b0",
       t: "Prayer request",
       d: "Let us stand with you in prayer.",
+      h: "Share what you're facing. Our prayer team will pray with you.",
     },
     {
       id: "join",
@@ -331,7 +334,8 @@
       icon: "i-users",
       img: "photo-1786292908784-86781520e207",
       t: "Join a ministry",
-      d: "Discover your place and become actively involved.",
+      d: "Serve with a ministry that matches your gifts and season of life.",
+      h: "Women, men, youth, children or Tech & Media: find where you fit.",
     },
     {
       id: "counsel",
@@ -340,6 +344,7 @@
       img: "photo-1655720355810-fcdfd7a742b5",
       t: "Counselling",
       d: "Receive spiritual guidance and support.",
+      h: "Talk privately with our pastoral team.",
     },
     {
       id: "wa",
@@ -348,37 +353,49 @@
       img: "photo-1442118325940-300e8fe327d2",
       t: "WhatsApp community",
       d: "Join our church WhatsApp community for updates and encouragement.",
+      h: "Service reminders and church news, straight to your phone.",
     },
   ];
 
-  // SAMPLE — replace with the church calendar
+  // CHURCH CALENDAR
+  // Weekly services use "every" (0 = Sunday … 6 = Saturday) and always show their next date.
+  // One-off programmes use "d" (YYYY-MM-DD) and disappear automatically once the date has passed.
   const events = [
+    {
+      img: "bible",
+      t: "Sunday School of Ministries",
+      every: 0,
+      time: "8:00 AM",
+      place: "UBA Building (Top Floor)",
+      cat: "Service",
+      desc: "An hour in the Scriptures, with teaching and discussion, before the Miracle Service.",
+    },
     {
       img: "photo-1720960292979-e83a74dc4586",
       t: "Miracle Service",
-      d: "2026-11-22",
+      every: 0,
       time: "9:00 AM",
       place: "UBA Building (Top Floor)",
       cat: "Service",
-      desc: "Worship, the Word and the ministry of the Holy Spirit. Come expecting a miracle.",
+      desc: "Our main Sunday gathering: worship, preaching and prayer for the sick and the burdened.",
+    },
+    {
+      img: "photo-1782136660529-1f12b16e5d76",
+      t: "Bible Study",
+      every: 3,
+      time: "5:30 PM",
+      place: "UBA Building (Top Floor)",
+      cat: "Service",
+      desc: "A midweek evening working through a book of the Bible, verse by verse.",
     },
     {
       img: "photo-1756367260219-b60e3cb90fa5",
       t: "Prophetic Prayer Meeting",
-      d: "2026-11-28",
+      every: 6,
       time: "7:00 AM",
       place: "UBA Building (Top Floor)",
       cat: "Prayer",
-      desc: "A Saturday morning of prophetic prayer and declarations for breakthrough.",
-    },
-    {
-      img: "photo-1782136660529-1f12b16e5d76",
-      t: "Youth Church Hangout",
-      d: "2026-12-05",
-      time: "4:00 PM",
-      place: "UBA Building (Top Floor)",
-      cat: "Fellowship",
-      desc: "Young people connecting, sharing and growing together in faith.",
+      desc: "Start the weekend in prayer: intercession, declarations and time to bring your own requests.",
     },
     {
       img: "photo-1634334868772-05f2638a99bb",
@@ -387,7 +404,7 @@
       time: "10:00 AM",
       place: "UBA Building (Top Floor)",
       cat: "Fellowship",
-      desc: "Fellowship, prayer and the Word for women in every season.",
+      desc: "A Saturday morning for the women of the church to pray, share and study together.",
     },
     {
       img: "photo-1640544351861-930d12160bbb",
@@ -396,7 +413,7 @@
       time: "9:00 AM",
       place: "UBA Building (Top Floor)",
       cat: "Special",
-      desc: "Celebrating the birth of Christ with songs, the Word and thanksgiving.",
+      desc: "Carols, the Christmas story and a time to thank God for the year behind us.",
     },
     {
       img: "photo-1627451927203-a2ec52dfa827",
@@ -405,9 +422,27 @@
       time: "10:00 PM",
       place: "UBA Building (Top Floor)",
       cat: "Special",
-      desc: "Cross into the new year in God's presence with praise and prophetic prayer.",
+      desc: "See out 2026 and walk into 2027 in worship and prayer.",
     },
   ];
+  const mins = (t) => {
+    const [, h, m, ap] = t.match(/(\d+):(\d+)\s*(AM|PM)/i) || [, 0, 0, "AM"];
+    return ((+h % 12) + (/pm/i.test(ap) ? 12 : 0)) * 60 + +m;
+  };
+  function upcomingEvents() {
+    const n = new Date(Date.now() + new Date().getTimezoneOffset() * 60000 + 3600000); // Lagos time
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const today = iso(n);
+    return events
+      .map((e) => {
+        if (e.every == null) return e;
+        const d = new Date(n);
+        d.setDate(n.getDate() + ((e.every - n.getDay() + 7) % 7));
+        return { ...e, d: iso(d) };
+      })
+      .filter((e) => e.d >= today)
+      .sort((a, b) => a.d.localeCompare(b.d) || mins(a.time) - mins(b.time));
+  }
 
   // SAMPLE products — replace with real items, prices and stock
   const products = [
@@ -620,7 +655,7 @@
     .map((o, i) => {
       const wa = o.id === "wa";
       const cm = MEDIA.nextSteps[o.id] || "";
-      return `<a class="crow" href="${wa ? CONFIG.whatsappCommunity || "#" : o.href}" ${wa ? 'rel="noopener" data-wa' : "data-link"} data-img="${o.img}" data-custom="${esc(cm)}" data-reveal style="--d:${i * 0.05}s"><span class="cr-th">${picOr(cm, o.img, "", "96px")}</span><b>${o.t}</b><span class="cr-d">${o.d}</span><span class="cr-go"><svg class="ico"><use href="#i-arrow"/></svg></span></a>`;
+      return `<a class="crow" href="${wa ? CONFIG.whatsappCommunity || "#" : o.href}" ${wa ? 'rel="noopener" data-wa' : "data-link"} data-img="${o.img}" data-custom="${esc(cm)}" data-reveal style="--d:${i * 0.05}s"><span class="cr-th">${picOr(cm, o.img, "", "96px")}</span><b>${o.t}</b><span class="cr-d">${o.h || o.d}</span><span class="cr-go"><svg class="ico"><use href="#i-arrow"/></svg></span></a>`;
     })
     .join("");
   {
@@ -854,7 +889,7 @@
   });
 
   // events page
-  const evCats = ["All", ...new Set(events.map((e) => e.cat))];
+  const evCats = ["All", ...new Set(upcomingEvents().map((e) => e.cat))];
   const evTabs = $("[data-tabs=evf]");
   evTabs.innerHTML = evCats
     .map(
@@ -863,7 +898,7 @@
     )
     .join("");
   function renderEvents(cat) {
-    const list = events.filter((e) => cat === "All" || e.cat === cat);
+    const list = upcomingEvents().filter((e) => cat === "All" || e.cat === cat);
     $("#allEvents").innerHTML = list.length
       ? list.map(evCard).join("")
       : '<div class="empty">No programmes in this category yet.</div>';
@@ -1004,9 +1039,23 @@
       }),
     { threshold: 0.1, rootMargin: "0px 0px -5% 0px" },
   );
+  // Clipped titles are invisible to IntersectionObserver in newer browsers
+  // (clip-path counts), so watch the title's container and reveal the title.
+  const clipIO = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        $$(":scope > .clip", e.target).forEach((c) => c.classList.add("in"));
+        clipIO.unobserve(e.target);
+      }),
+    { threshold: 0 },
+  );
   function observeReveal(scope = document) {
-    $$("[data-reveal], .clip", scope).forEach((el) => {
+    $$("[data-reveal]", scope).forEach((el) => {
       if (!el.classList.contains("in")) revealIO.observe(el);
+    });
+    $$(".clip", scope).forEach((el) => {
+      if (!el.classList.contains("in") && el.parentElement) clipIO.observe(el.parentElement);
     });
   }
 
@@ -1365,6 +1414,8 @@
     requestAnimationFrame(() => {
       refreshInks();
       observeReveal($(`[data-page="${r.page}"]`));
+      // the page's top title is always on screen when the page opens
+      setTimeout(() => $$(`[data-page="${r.page}"] .phero .clip`).forEach((c) => c.classList.add("in")), 350);
       onScroll();
       if (r.page === "home") {
         sizeMotes();
