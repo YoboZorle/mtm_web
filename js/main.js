@@ -187,7 +187,7 @@
       prayer: "assets/custom/prayer.jpg",
       join: "assets/custom/join.jpg",
       counsel: "",
-      wa: "",
+      wa: "assets/custom/community.jpg",
     }, // NEXT STEPS rows + hover image: First timer, Become a member, Prayer request, Join a ministry, Counselling, WhatsApp
     ministries: { women: "assets/custom/woman.jpg", youth: "assets/custom/youths.jpg", men: "assets/custom/men.jpg", children: "assets/custom/children.jpg", media: "" }, // OUR MINISTRIES panels (home) + Ministries page
   };
