@@ -284,7 +284,7 @@
         "We believe children deserve an opportunity to know God and grow in His Word.",
         "Children Church provides a welcoming environment where children can learn biblical values, understand God's love and develop a strong foundation for their faith.",
       ],
-      btn: "Learn more",
+      btn: "Register a child",
     },
     {
       id: "media",
