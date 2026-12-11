@@ -13,12 +13,12 @@
     facebook: "https://www.facebook.com/manifestationtimeministries/",
     instagram: "",
     tiktok: "",
-    whatsappCommunity: "", // church WhatsApp community invite link
+    whatsappCommunity: "https://chat.whatsapp.com/JUi30ulTqQ95frnlNvr0j2?s=cl&p=i&iam=2", // church WhatsApp community invite link
     whatsappOrders: "", // number for shop orders, digits only e.g. '2348030000000'
     ministryWhatsApp: {
       women: "",
-      youth: "",
-      men: "",
+      youth: "https://chat.whatsapp.com/A1rmWqxJ9kv8NwQid5ie9s?s=cl&p=i&iam=2",
+      men: " https://chat.whatsapp.com/Csh4VOxpDZM4G3AtvmcBBj?s=cl&p=i&iam=2",
       children: "",
       media: "",
     },
