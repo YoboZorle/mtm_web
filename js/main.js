@@ -41,9 +41,9 @@
         narration: "Offering",
         icon: "i-heart",
         bank: {
-          name: "", // bank name, e.g. "Zenith Bank"
-          accountName: "Manifestation Time Ministries",
-          accountNumber: "83728938283",
+          name: "UNITED BANK FOR AFRICA", // bank name, e.g. "Zenith Bank"
+          accountName: "MANIFSTATION TIME CHURCH",
+          accountNumber: "1021148830",
         },
       },
       thanksgiving: {
@@ -78,7 +78,7 @@
         ],
         narration: "Project",
         icon: "i-home",
-        bank: { name: "", accountName: "", accountNumber: "" },
+        bank: { name: "UNITED BANK FOR AFRICA", accountName: "MANIFSTATION TIME CHURCH PROJECT", accountNumber: "1027923662" },
       },
     },
     paystackKey: "", // Paystack public key for online giving + shop checkout
