@@ -182,7 +182,7 @@
     pastor: "assets/custom/pastor.jpg", // OUR LEAD PASTOR photo (home page and About page)
     welcome: ["", "", "", ""], // WELCOME HOME: the 4 floating images (top-left, top-right, bottom-left, bottom-right)
     nextSteps: {
-      first: "",
+      first: "assets/custom/first_timer.jpeg",
       member: "",
       prayer: "",
       join: "",
