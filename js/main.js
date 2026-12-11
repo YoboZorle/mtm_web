@@ -13,7 +13,8 @@
     facebook: "https://www.facebook.com/manifestationtimeministries/",
     instagram: "",
     tiktok: "",
-    whatsappCommunity: "https://chat.whatsapp.com/JUi30ulTqQ95frnlNvr0j2?s=cl&p=i&iam=2", // church WhatsApp community invite link
+    whatsappCommunity:
+      "https://chat.whatsapp.com/JUi30ulTqQ95frnlNvr0j2?s=cl&p=i&iam=2", // church WhatsApp community invite link
     whatsappOrders: "", // number for shop orders, digits only e.g. '2348030000000'
     ministryWhatsApp: {
       women: "",
@@ -78,7 +79,11 @@
         ],
         narration: "Project",
         icon: "i-home",
-        bank: { name: "UNITED BANK FOR AFRICA", accountName: "MANIFSTATION TIME CHURCH PROJECT", accountNumber: "1027923662" },
+        bank: {
+          name: "UNITED BANK FOR AFRICA",
+          accountName: "MANIFSTATION TIME CHURCH PROJECT",
+          accountNumber: "1027923662",
+        },
       },
     },
     paystackKey: "", // Paystack public key for online giving + shop checkout
@@ -180,7 +185,12 @@
      ================================================================ */
   const MEDIA = {
     pastor: "assets/custom/pastor.jpg", // OUR LEAD PASTOR photo (home page and About page)
-    welcome: ["", "assets/custom/woman.jpg", "assets/custom/join.jpg", "assets/custom/community.jpg"], // WELCOME HOME: the 4 floating images (top-left, top-right, bottom-left, bottom-right)
+    welcome: [
+      "",
+      "assets/custom/woman.jpg",
+      "assets/custom/join.jpg",
+      "assets/custom/community.jpg",
+    ], // WELCOME HOME: the 4 floating images (top-left, top-right, bottom-left, bottom-right)
     nextSteps: {
       first: "assets/custom/first_timer.jpeg",
       member: "assets/custom/member.jpg",
@@ -189,7 +199,13 @@
       counsel: "",
       wa: "assets/custom/community.jpg",
     }, // NEXT STEPS rows + hover image: First timer, Become a member, Prayer request, Join a ministry, Counselling, WhatsApp
-    ministries: { women: "assets/custom/woman.jpg", youth: "assets/custom/youths.jpg", men: "assets/custom/men.jpg", children: "assets/custom/children.jpg", media: "" }, // OUR MINISTRIES panels (home) + Ministries page
+    ministries: {
+      women: "assets/custom/woman.jpg",
+      youth: "assets/custom/youths.jpg",
+      men: "assets/custom/men.jpg",
+      children: "assets/custom/children.jpg",
+      media: "",
+    }, // OUR MINISTRIES panels (home) + Ministries page
   };
   const isVid = (s) => /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(s || "");
   // a custom photo or video; if the file can't load, the original stock photo shows instead
@@ -430,8 +446,11 @@
     return ((+h % 12) + (/pm/i.test(ap) ? 12 : 0)) * 60 + +m;
   };
   function upcomingEvents() {
-    const n = new Date(Date.now() + new Date().getTimezoneOffset() * 60000 + 3600000); // Lagos time
-    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const n = new Date(
+      Date.now() + new Date().getTimezoneOffset() * 60000 + 3600000,
+    ); // Lagos time
+    const iso = (d) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const today = iso(n);
     return events
       .map((e) => {
@@ -848,9 +867,7 @@
     .join("");
   $("#socialsContact").innerHTML =
     socialHTML +
-    (socials.some(([k]) => !CONFIG[k])
-      ? '<span class="note"></span>'
-      : "");
+    (socials.some(([k]) => !CONFIG[k]) ? '<span class="note"></span>' : "");
   $("#socialsFooter").innerHTML = socialHTML;
   $("#ghSoc").innerHTML = [
     ["x", "i-xlogo", "X"],
@@ -994,9 +1011,8 @@
     $("#gDetail").innerHTML =
       `<h3>${esc(g.title)}</h3><p class="gd-desc">${esc(g.desc)}</p>
       <ul class="gd-points">${g.points.map((p) => `<li><svg class="ico"><use href="#i-check"/></svg>${esc(p)}</li>`).join("")}</ul>
-      <p class="gd-nar">Transfer narration: <b>${esc(g.narration)} – your name</b></p>
-      <blockquote class="gd-verse">“${esc(g.verse[0])}”<cite>${esc(g.verse[1])}</cite></blockquote>
-      <div class="gd-link"><span><small>Share this giving link</small><b>${esc(giveUrl(slug).replace(/^https?:\/\//, ""))}</b></span><button class="copy" data-copy-link="${esc(giveUrl(slug))}"><svg class="ico"><use href="#i-copy"/></svg><span>Copy link</span></button></div>`;
+    
+      <blockquote class="gd-verse">“${esc(g.verse[0])}”<cite>${esc(g.verse[1])}</cite></blockquote>`;
     if (animate && !reduce) {
       card.classList.remove("swap");
       void card.offsetWidth;
@@ -1055,7 +1071,8 @@
       if (!el.classList.contains("in")) revealIO.observe(el);
     });
     $$(".clip", scope).forEach((el) => {
-      if (!el.classList.contains("in") && el.parentElement) clipIO.observe(el.parentElement);
+      if (!el.classList.contains("in") && el.parentElement)
+        clipIO.observe(el.parentElement);
     });
   }
 
@@ -1116,14 +1133,14 @@
   document.fonts?.ready.then(refreshInks);
 
   // Connect: a shareable link inside every form, and the address follows the open form
-  $$("#connectForms [data-panel]").forEach((p) => {
-    const slug = CF_SLUG[p.dataset.panel];
-    if (!slug) return;
-    const box = document.createElement("div");
-    box.className = "gd-link cf-link";
-    box.innerHTML = `<span><small>Share this form</small><b>${esc(connectUrl(slug).replace(/^https?:\/\//, ""))}</b></span><button class="copy" data-copy-link="${esc(connectUrl(slug))}"><svg class="ico"><use href="#i-copy"/></svg><span>Copy link</span></button>`;
-    ($(".fwrap", p) || p).appendChild(box);
-  });
+  // $$("#connectForms [data-panel]").forEach((p) => {
+  //   const slug = CF_SLUG[p.dataset.panel];
+  //   if (!slug) return;
+  //   const box = document.createElement("div");
+  //   box.className = "gd-link cf-link";
+  //   box.innerHTML = `<span><small>Share this form</small><b>${esc(connectUrl(slug).replace(/^https?:\/\//, ""))}</b></span><button class="copy" data-copy-link="${esc(connectUrl(slug))}"><svg class="ico"><use href="#i-copy"/></svg><span>Copy link</span></button>`;
+  //   ($(".fwrap", p) || p).appendChild(box);
+  // });
   // phones: switching forms from the sticky bar brings the new form into view
   $("[data-tabs=cf]").addEventListener("click", (e) => {
     if (!e.target.closest("[role=tab]") || innerWidth >= 900) return;
@@ -1415,7 +1432,13 @@
       refreshInks();
       observeReveal($(`[data-page="${r.page}"]`));
       // the page's top title is always on screen when the page opens
-      setTimeout(() => $$(`[data-page="${r.page}"] .phero .clip`).forEach((c) => c.classList.add("in")), 350);
+      setTimeout(
+        () =>
+          $$(`[data-page="${r.page}"] .phero .clip`).forEach((c) =>
+            c.classList.add("in"),
+          ),
+        350,
+      );
       onScroll();
       if (r.page === "home") {
         sizeMotes();
