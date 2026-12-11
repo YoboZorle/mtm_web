@@ -307,8 +307,8 @@
       icon: "i-user",
       img: "photo-1593678820334-91d5f99be314",
       t: "First timer",
-      d: "Worshipped with us for the first time? We would love to know you better.",
-      h: "New here? Tell us your name and we'll say hello properly.",
+      d: "Worshipped with us for the first time? We would be glad to know you better.",
+      h: "Let us know you visited so our team can welcome you personally.",
     },
     {
       id: "member",
@@ -317,7 +317,7 @@
       img: "photo-1686354714602-e45b401b327b",
       t: "Become a member",
       d: "Make Manifestation Time Ministries your church family.",
-      h: "Ready to call this church home? Start your membership.",
+      h: "Commit to a church family and grow with us in faith and service.",
     },
     {
       id: "prayer",
@@ -326,7 +326,7 @@
       img: "photo-1740761026468-f0481e8431b0",
       t: "Prayer request",
       d: "Let us stand with you in prayer.",
-      h: "Share what you're facing. Our prayer team will pray with you.",
+      h: "Share your need with our prayer team. We will stand with you in faith.",
     },
     {
       id: "join",
@@ -335,7 +335,7 @@
       img: "photo-1786292908784-86781520e207",
       t: "Join a ministry",
       d: "Serve with a ministry that matches your gifts and season of life.",
-      h: "Women, men, youth, children or Tech & Media: find where you fit.",
+      h: "Serve in the Women, Men, Youth, Children or Tech & Media ministry.",
     },
     {
       id: "counsel",
@@ -343,8 +343,8 @@
       icon: "i-heart",
       img: "photo-1655720355810-fcdfd7a742b5",
       t: "Counselling",
-      d: "Receive spiritual guidance and support.",
-      h: "Talk privately with our pastoral team.",
+      d: "Receive confidential spiritual guidance and biblical support.",
+      h: "Speak confidentially with our pastoral team for guidance and support.",
     },
     {
       id: "wa",
@@ -353,7 +353,7 @@
       img: "photo-1442118325940-300e8fe327d2",
       t: "WhatsApp community",
       d: "Join our church WhatsApp community for updates and encouragement.",
-      h: "Service reminders and church news, straight to your phone.",
+      h: "Receive service updates, announcements and encouragement on WhatsApp.",
     },
   ];
 
@@ -368,7 +368,7 @@
       time: "8:00 AM",
       place: "UBA Building (Top Floor)",
       cat: "Service",
-      desc: "An hour in the Scriptures, with teaching and discussion, before the Miracle Service.",
+      desc: "In-depth Bible teaching and discussion that prepares hearts for the Miracle Service.",
     },
     {
       img: "photo-1720960292979-e83a74dc4586",
@@ -377,7 +377,7 @@
       time: "9:00 AM",
       place: "UBA Building (Top Floor)",
       cat: "Service",
-      desc: "Our main Sunday gathering: worship, preaching and prayer for the sick and the burdened.",
+      desc: "Our main Sunday service of worship, preaching and prayer, with the ministry of the Holy Spirit.",
     },
     {
       img: "photo-1782136660529-1f12b16e5d76",
@@ -386,7 +386,7 @@
       time: "5:30 PM",
       place: "UBA Building (Top Floor)",
       cat: "Service",
-      desc: "A midweek evening working through a book of the Bible, verse by verse.",
+      desc: "A midweek study of the Scriptures to deepen your understanding of God's Word.",
     },
     {
       img: "photo-1756367260219-b60e3cb90fa5",
@@ -395,7 +395,7 @@
       time: "7:00 AM",
       place: "UBA Building (Top Floor)",
       cat: "Prayer",
-      desc: "Start the weekend in prayer: intercession, declarations and time to bring your own requests.",
+      desc: "Prophetic prayer, intercession and declarations for breakthrough and direction.",
     },
     {
       img: "photo-1634334868772-05f2638a99bb",
@@ -404,7 +404,7 @@
       time: "10:00 AM",
       place: "UBA Building (Top Floor)",
       cat: "Fellowship",
-      desc: "A Saturday morning for the women of the church to pray, share and study together.",
+      desc: "A morning of prayer, the Word and fellowship for the women of the church.",
     },
     {
       img: "photo-1640544351861-930d12160bbb",
@@ -413,7 +413,7 @@
       time: "9:00 AM",
       place: "UBA Building (Top Floor)",
       cat: "Special",
-      desc: "Carols, the Christmas story and a time to thank God for the year behind us.",
+      desc: "Celebrating the birth of our Lord Jesus Christ with carols, the Word and thanksgiving.",
     },
     {
       img: "photo-1627451927203-a2ec52dfa827",
@@ -422,7 +422,7 @@
       time: "10:00 PM",
       place: "UBA Building (Top Floor)",
       cat: "Special",
-      desc: "See out 2026 and walk into 2027 in worship and prayer.",
+      desc: "Crossing into the new year in worship, thanksgiving and prophetic prayer.",
     },
   ];
   const mins = (t) => {

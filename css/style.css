@@ -7805,3 +7805,8 @@ a.gcat{text-decoration:none;color:var(--ink);position:relative}
   flex: 0 0 auto;
   align-self: stretch;
 }
+
+/* v12 — hero subtitle wraps into even lines */
+.gh-sub {
+  text-wrap: balance;
+}
