@@ -180,7 +180,7 @@
      ================================================================ */
   const MEDIA = {
     pastor: "assets/custom/pastor.jpg", // OUR LEAD PASTOR photo (home page and About page)
-    welcome: ["", "", "", ""], // WELCOME HOME: the 4 floating images (top-left, top-right, bottom-left, bottom-right)
+    welcome: ["", "assets/custom/woman.jpg", "assets/custom/join.jpg", "assets/custom/community.jpg"], // WELCOME HOME: the 4 floating images (top-left, top-right, bottom-left, bottom-right)
     nextSteps: {
       first: "assets/custom/first_timer.jpeg",
       member: "assets/custom/member.jpg",
@@ -814,7 +814,7 @@
   $("#socialsContact").innerHTML =
     socialHTML +
     (socials.some(([k]) => !CONFIG[k])
-      ? '<span class="note">More channels coming soon.</span>'
+      ? '<span class="note"></span>'
       : "");
   $("#socialsFooter").innerHTML = socialHTML;
   $("#ghSoc").innerHTML = [
