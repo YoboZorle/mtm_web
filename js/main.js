@@ -945,8 +945,12 @@
   const GIVE_PATH = /^(.*\/)give\/(offering|thanksgiving|project)\/?$/;
   const CONNECT_PATH =
     /^(.*\/)connect\/(first-timer|membership|join|prayer|counselling)\/?$/;
+  // every page has its own address on the live site: /about, /services, /contact …
+  const PAGE_PATH =
+    /^(.*\/)(about|ministries|services|connect|events|give|contact|privacy)\/?$/;
   const BASE = (location.pathname.match(GIVE_PATH) ||
-    location.pathname.match(CONNECT_PATH) || [
+    location.pathname.match(CONNECT_PATH) ||
+    location.pathname.match(PAGE_PATH) || [
       ,
       location.pathname.replace(/[^/]*$/, ""),
     ])[1];
@@ -1018,7 +1022,6 @@
       void card.offsetWidth;
       card.classList.add("swap");
     }
-    document.title = `${g.title} · Manifestation Time Ministries`;
   }
   renderGive("offering");
 
@@ -1161,7 +1164,7 @@
     try {
       history.replaceState(null, "", url);
     } catch (err) {}
-    document.title = `${CF_TITLE[e.detail]} · Manifestation Time Ministries`;
+    setMeta({ page: "connect", tab: [null, e.detail] });
   });
 
   /* ---------------- Accordion ---------------- */
@@ -1359,12 +1362,16 @@
     if (m && !location.hash) return "give-" + m[2];
     const c = location.pathname.match(CONNECT_PATH);
     if (c && !location.hash) return c[2];
+    const pg = location.pathname.match(PAGE_PATH);
+    if (pg && !location.hash) return pg[2];
     return location.hash.slice(1) || "home";
   }
   function urlFor(hash) {
     const m = hash.match(/^give-(offering|thanksgiving|project)$/);
     if (PRETTY && m) return BASE + "give/" + m[1];
     if (PRETTY && CF[hash]) return BASE + "connect/" + hash;
+    if (PRETTY && hash === "home") return BASE;
+    if (PRETTY && names.includes(hash)) return BASE + hash;
     return (PRETTY ? BASE : "") + "#" + hash;
   }
   function resolve(hash) {
@@ -1383,8 +1390,7 @@
   }
   function afterShow(r) {
     if (r.tab) setTab(r.tab[0], r.tab[1]);
-    if (r.page === "connect" && r.tab)
-      document.title = `${CF_TITLE[r.tab[1]]} · Manifestation Time Ministries`;
+    if ((r.page === "connect" && r.tab) || (r.page === "give" && r.cat)) setMeta(r);
     if (r.page === "give") {
       const changed = !!r.cat && r.cat !== r.prevCat;
       renderGive(r.cat || giveSlug, changed);
@@ -1415,20 +1421,140 @@
           });
       }, 80);
   }
+  /* ---------------- Search & sharing: real links, per-page titles ---------------- */
+  // which page a link points to (works for "#about" and rewritten "/about" links)
+  const linkHash = (a) => a.dataset.h || (a.getAttribute("href") || "").slice(1);
+  // on the live site, turn "#about" links into "/about" so Google can follow them
+  function prettyLinks(scope = document) {
+    if (!PRETTY) return;
+    $$("a[data-link]", scope).forEach((a) => {
+      const h = a.getAttribute("href") || "";
+      if (a.dataset.h || h[0] !== "#" || h.length < 2) return;
+      a.dataset.h = h.slice(1);
+      a.setAttribute("href", urlFor(a.dataset.h));
+    });
+  }
+  const SITE = (CONFIG.siteUrl || location.origin).replace(/\/$/, "");
+  const PAGE_META = {
+    home: [
+      "Manifestation Time Ministries | Church in Port Harcourt",
+      "A Christ-centred church in Port Harcourt, Nigeria. Join our Miracle Service on Sundays at 9:00 AM, #4 Hospital Road, UBA Building (Top Floor), Port Harcourt.",
+    ],
+    about: [
+      "About Us | Manifestation Time Ministries",
+      "Our mandate, vision, mission and core values, and our Lead Pastor, Pastor Isaac G. Peres. A ministry raised to declare God's people free in Christ Jesus.",
+    ],
+    ministries: [
+      "Ministries | Manifestation Time Ministries",
+      "Women Ministry, Men Ministry, Youth Church, Children Church and Tech & Media. Find your place to grow and serve at Manifestation Time Ministries, Port Harcourt.",
+    ],
+    services: [
+      "Service Times | Manifestation Time Ministries, Port Harcourt",
+      "Sunday School 8:00 AM and Miracle Service 9:00 AM on Sundays, Bible Study on Wednesdays at 5:30 PM and Prophetic Prayer Meeting on Saturdays at 7:00 AM.",
+    ],
+    connect: [
+      "Connect With Us | Manifestation Time Ministries",
+      "First timer registration, membership, prayer requests, counselling and joining a ministry. Take your next step with Manifestation Time Ministries.",
+    ],
+    events: [
+      "Events & Programmes | Manifestation Time Ministries",
+      "Upcoming services and special programmes at Manifestation Time Ministries, #4 Hospital Road, UBA Building (Top Floor), Port Harcourt.",
+    ],
+    give: [
+      "Give | Manifestation Time Ministries",
+      "Give your offering, monthly thanksgiving offering or church project offering to Manifestation Time Ministries by bank transfer.",
+    ],
+    contact: [
+      "Contact Us | Manifestation Time Ministries",
+      "Visit us at #4 Hospital Road, UBA Building (Top Floor), Port Harcourt, Rivers State, or send us a message. Directions, service times and answers to common questions.",
+    ],
+    privacy: [
+      "Privacy Policy | Manifestation Time Ministries",
+      "How Manifestation Time Ministries handles the information you share through this website.",
+    ],
+  };
+  const CF_DESC = {
+    first: "Worshipped with us for the first time? Complete the short first timer form so our follow-up team can welcome you personally.",
+    member: "Become a member of Manifestation Time Ministries and grow with us in faith, fellowship and service.",
+    join: "Join the Women Ministry, Men Ministry, Youth Church, Children Church or Tech & Media at Manifestation Time Ministries.",
+    prayer: "Send a prayer request to the Manifestation Time Ministries prayer team. We will stand with you in faith.",
+    counsel: "Request confidential pastoral counselling from Manifestation Time Ministries.",
+  };
+  const setTag = (sel, attr, val) => {
+    const el = document.head.querySelector(sel);
+    if (el) el.setAttribute(attr, val);
+  };
+  function setMeta(r) {
+    let [title, desc] = PAGE_META[r.page] || PAGE_META.home;
+    let path = r.page === "home" ? "/" : "/" + r.page;
+    if (r.page === "give" && r.cat && GIVE[r.cat]) {
+      title = `${GIVE[r.cat].title} | Manifestation Time Ministries`;
+      desc = GIVE[r.cat].desc;
+      path = "/give/" + r.cat;
+    }
+    if (r.page === "connect" && r.tab && CF_DESC[r.tab[1]]) {
+      title = `${CF_TITLE[r.tab[1]]} | Manifestation Time Ministries`;
+      desc = CF_DESC[r.tab[1]];
+      path = "/connect/" + CF_SLUG[r.tab[1]];
+    }
+    document.title = title;
+    setTag('meta[name="description"]', "content", desc);
+    setTag('link[rel="canonical"]', "href", SITE + path);
+    setTag('meta[property="og:url"]', "content", SITE + path);
+    setTag('meta[property="og:title"]', "content", title);
+    setTag('meta[property="og:description"]', "content", desc);
+    setTag('meta[name="twitter:title"]', "content", title);
+    setTag('meta[name="twitter:description"]', "content", desc);
+  }
+  // upcoming services and programmes as Google event data (refreshed on every visit)
+  function eventData() {
+    const box = document.getElementById("ld-events");
+    if (!box) return;
+    const place = {
+      "@type": "Place",
+      name: "Manifestation Time Ministries",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "#4 Hospital Road, UBA Building (Top Floor)",
+        addressLocality: "Port Harcourt",
+        addressRegion: "Rivers State",
+        addressCountry: "NG",
+      },
+    };
+    const at = (d, t) => {
+      const mm = mins(t);
+      return `${d}T${String(Math.floor(mm / 60)).padStart(2, "0")}:${String(mm % 60).padStart(2, "0")}:00+01:00`;
+    };
+    const list = upcomingEvents()
+      .slice(0, 8)
+      .map((e) => ({
+        "@type": "Event",
+        name: e.t,
+        description: e.desc,
+        startDate: at(e.d, e.time),
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        isAccessibleForFree: true,
+        location: place,
+        image: `${SITE}/assets/og-image.jpg`,
+        organizer: { "@type": "Organization", name: "Manifestation Time Ministries", url: SITE + "/" },
+        url: SITE + "/events",
+      }));
+    box.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": list });
+  }
+
   function setPage(r) {
     current = r.page;
     pages.forEach((p) => p.classList.toggle("on", p.dataset.page === r.page));
     $$(".nav a").forEach((a) =>
-      a.classList.toggle("on", a.getAttribute("href") === "#" + r.page),
+      a.classList.toggle("on", linkHash(a) === r.page),
     );
-    document.title =
-      r.page === "home"
-        ? "Manifestation Time Ministries"
-        : `${TITLES[r.page]} · Manifestation Time Ministries`;
+    setMeta(r);
     if (r.page === "give") renderGive(r.cat || giveSlug);
     window.scrollTo({ top: 0, behavior: "instant" });
 
     requestAnimationFrame(() => {
+      prettyLinks();
       refreshInks();
       observeReveal($(`[data-page="${r.page}"]`));
       // the page's top title is always on screen when the page opens
@@ -1496,7 +1622,7 @@
       extra.tab = [$("[data-tabs=give]"), a.dataset.giveTab];
     if (a.dataset.scroll) extra.scroll = a.dataset.scroll;
     if (a.dataset.ministry) extra.ministry = a.dataset.ministry;
-    go(a.getAttribute("href").slice(1), true, extra);
+    go(linkHash(a), true, extra);
   });
   addEventListener("popstate", () => go(routeFromLocation(), false));
   addEventListener("hashchange", () => go(routeFromLocation(), false));
@@ -2022,6 +2148,7 @@
   $("#yr").textContent = new Date().getFullYear();
   observeReveal();
   setPage(resolve(routeFromLocation()));
+  eventData();
   sizeMotes();
   let rz;
   addEventListener("resize", () => {

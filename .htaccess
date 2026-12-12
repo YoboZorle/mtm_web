@@ -1,5 +1,6 @@
-# Apache / cPanel hosting: serve the site for the giving and connect links
+# Apache / cPanel hosting: every page has its own address and opens the site
 RewriteEngine On
+RewriteRule ^(about|ministries|services|connect|events|give|contact|privacy)/?$ index.html [L]
 RewriteRule ^give/(offering|thanksgiving|project)/?$ index.html [L]
 RewriteRule ^connect/(first-timer|membership|join|prayer|counselling)/?$ index.html [L]
 
@@ -9,3 +10,8 @@ RewriteRule ^connect/(first-timer|membership|join|prayer|counselling)/?$ index.h
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
 </IfModule>
+
+# Plain-text summary for AI assistants
+<Files "llms.txt">
+  ForceType "text/plain; charset=utf-8"
+</Files>
