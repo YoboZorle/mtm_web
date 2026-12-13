@@ -87,7 +87,7 @@
       },
     },
     paystackKey: "", // Paystack public key for online giving + shop checkout
-    formEndpoint: "", // URL that accepts POSTed JSON (Formspree, your backend, etc.)
+    formEndpoint: "", // Google Sheets: paste your Apps Script web-app URL (https://script.google.com/macros/s/…/exec). See google-sheets/SETUP.md
   };
   window.__mtm = true;
   const YT_LIVE = CONFIG.youtube
@@ -1972,22 +1972,48 @@
   }
 
   /* ---------------- Forms ---------------- */
-  async function deliver(type, data) {
+  // Readable column names for the sheet, taken from each field's label ("Full name", "Phone number"…)
+  const humanize = (n) =>
+    n.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase());
+  function fieldLabel(form, name) {
+    const el = form.querySelector(`[name="${name}"]`);
+    const fld = el && el.closest(".fld");
+    const lab = fld && fld.querySelector(":scope > label, :scope > .lbl");
+    let t = lab ? lab.textContent.replace(/\s+/g, " ").replace(/\*|\(optional\)/gi, "").trim() : "";
+    if (!t || t.length > 48 || (el && el.type === "checkbox" && !fld.querySelector(":scope > .lbl")))
+      t = humanize(name);
+    return t;
+  }
+  async function deliver(type, data, form) {
     if (!CONFIG.formEndpoint) return false;
+    if (data.website) return true; // hidden spam trap was filled in: a bot, so drop it quietly
+    delete data.website;
+    const fields = Object.entries(data).map(([k, v]) => [
+      form ? fieldLabel(form, k) : humanize(k),
+      Array.isArray(v) ? v.join(", ") : v === "on" ? "Yes" : v, // ticked boxes read "Yes"
+    ]);
+    const payload = {
+      form: type,
+      submittedAt: new Date().toISOString(),
+      page: location.href.split("#")[0],
+      fields,
+      ...data,
+    };
+    const google = /script\.google(usercontent)?\.com/.test(CONFIG.formEndpoint);
     try {
       const r = await fetch(CONFIG.formEndpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          form: type,
-          submittedAt: new Date().toISOString(),
-          ...data,
-        }),
+        // Google Apps Script only accepts a "simple" request: plain-text body, no custom headers
+        headers: google
+          ? { "Content-Type": "text/plain;charset=utf-8" }
+          : { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+        redirect: "follow",
       });
-      return r.ok;
+      if (!r.ok) return false;
+      if (!google) return true;
+      const res = await r.json().catch(() => null);
+      return !!(res && res.ok); // only "sent" once the sheet confirms the row was saved
     } catch (e) {
       return false;
     }
@@ -2028,6 +2054,12 @@
     if (f) f.classList.remove("bad");
   });
   $$("form[data-form]").forEach((form) =>
+    form.insertAdjacentHTML(
+      "afterbegin",
+      '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">',
+    ),
+  );
+  $$("form[data-form]").forEach((form) =>
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!validate(form)) return;
@@ -2035,7 +2067,7 @@
         ok = $(".ok", form);
       btn.disabled = true;
       btn.classList.add("busy");
-      const sent = await deliver(form.dataset.form, formData(form));
+      const sent = await deliver(form.dataset.form, formData(form), form);
       btn.disabled = false;
       btn.classList.remove("busy");
       if (sent) {
