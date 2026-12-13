@@ -87,7 +87,7 @@
       },
     },
     paystackKey: "", // Paystack public key for online giving + shop checkout
-    formEndpoint: "", // Google Sheets: paste your Apps Script web-app URL (https://script.google.com/macros/s/…/exec). See google-sheets/SETUP.md
+    formEndpoint: "https://script.google.com/macros/s/AKfycbwvqDLMgucDFXAMLtDAcaLuKyrc0qMsB2AJQdMvBQgomu6Crks6nw-1Zwv34V5B2rFNbg/exec", // Google Sheets: paste your Apps Script web-app URL (https://script.google.com/macros/s/…/exec). See google-sheets/SETUP.md
   };
   window.__mtm = true;
   const YT_LIVE = CONFIG.youtube
