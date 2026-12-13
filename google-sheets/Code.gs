@@ -13,12 +13,13 @@ const SETTINGS = {
   // Leave "" for no emails. Example: "office@joinmtm.org, pastor@example.com"
   NOTIFY_EMAIL: "",
   // Which forms send an email (only used when NOTIFY_EMAIL is set)
-  NOTIFY_FORMS: ["first-timer", "membership", "prayer-request", "counselling", "join-ministry", "contact", "visit"],
+  NOTIFY_FORMS: ["followership", "first-timer", "membership", "prayer-request", "counselling", "join-ministry", "contact", "visit"],
   TIMEZONE: "Africa/Lagos",
 };
 
 // Website form -> tab name
 const TABS = {
+  "followership": "Followership",
   "first-timer": "First Timers",
   "membership": "Membership",
   "prayer-request": "Prayer Requests",

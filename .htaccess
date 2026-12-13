@@ -2,7 +2,7 @@
 RewriteEngine On
 RewriteRule ^(about|ministries|services|connect|events|give|contact|privacy)/?$ index.html [L]
 RewriteRule ^give/(offering|thanksgiving|project)/?$ index.html [L]
-RewriteRule ^connect/(first-timer|membership|join|prayer|counselling)/?$ index.html [L]
+RewriteRule ^connect/(followership|first-timer|membership|join|prayer|counselling)/?$ index.html [L]
 
 # Always check for the latest page, styles and scripts
 <IfModule mod_headers.c>

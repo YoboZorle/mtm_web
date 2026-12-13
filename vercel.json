@@ -6,7 +6,7 @@
     { "source": "/:page(about|ministries|services|connect|events|give|contact|privacy)", "destination": "/index.html" },
     { "source": "/:page(about|ministries|services|connect|events|give|contact|privacy)/", "destination": "/index.html" },
     { "source": "/give/:category(offering|thanksgiving|project)", "destination": "/index.html" },
-    { "source": "/connect/:form(first-timer|membership|join|prayer|counselling)", "destination": "/index.html" }
+    { "source": "/connect/:form(followership|first-timer|membership|join|prayer|counselling)", "destination": "/index.html" }
   ],
   "headers": [
     {

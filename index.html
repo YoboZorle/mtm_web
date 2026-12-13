@@ -211,7 +211,7 @@
      "name": "How can I become a member?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "You can complete the membership registration form on our website or speak with the church administration."
+      "text": "You can fill in the Followership Form on our website or speak with the church administration."
      }
     },
     {
@@ -263,11 +263,11 @@
     />
     <script>
       (function () {
-        var m = location.pathname.match(/^(.*\/)(about|ministries|services|events|contact|privacy|give(\/(offering|thanksgiving|project))?|connect(\/(first-timer|membership|join|prayer|counselling))?)\/?$/);
+        var m = location.pathname.match(/^(.*\/)(about|ministries|services|events|contact|privacy|give(\/(offering|thanksgiving|project))?|connect(\/(followership|first-timer|membership|join|prayer|counselling))?)\/?$/);
         if (m) document.write('<base href="' + m[1] + '">');
       })();
     </script>
-    <link rel="stylesheet" href="css/style.css?v=20261213b" />
+    <link rel="stylesheet" href="css/style.css?v=20261213d" />
     <script>
       addEventListener(
         "error",
@@ -546,8 +546,7 @@
         </div>
         <div class="mm-side">
           <b>Connect</b>
-          <a href="#first-timer" data-link>First timer</a>
-          <a href="#membership" data-link>Become a member</a>
+          <a href="#followership" data-link>Followership form</a>
           <a href="#prayer" data-link>Prayer request</a>
           <a href="#counselling" data-link>Counselling</a>
           <a href="#join" data-link>Join a ministry</a>
@@ -621,7 +620,7 @@
                   data-local="assets/youth-sm.webp"
                   alt=""
                   loading="lazy"
-                /><a href="#first-timer" data-link aria-label="I'm new here"
+                /><a href="#followership" data-link aria-label="I'm new here"
                   >+</a
                 >
               </div>
@@ -1549,7 +1548,7 @@
                     In-depth Bible teaching and discussion that prepares hearts for the Miracle Service.
                   </p>
                 </div>
-                <a class="btn sm ghost" href="#first-timer" data-link
+                <a class="btn sm ghost" href="#followership" data-link
                   >I'm new</a
                 >
               </div>
@@ -1796,312 +1795,153 @@
               role="tablist"
               aria-label="Connection forms"
             >
-              <button role="tab" data-tab="first">First timer</button
-              ><button role="tab" data-tab="member">Become a member</button
+              <button role="tab" data-tab="follow">Followership form</button
               ><button role="tab" data-tab="join">Join a ministry</button
               ><button role="tab" data-tab="prayer">Prayer request</button
               ><button role="tab" data-tab="counsel">Counselling</button>
             </div>
 
-            <div class="panel" data-panel="first">
+            <div class="panel" data-panel="follow">
               <div class="fwrap">
                 <div class="fintro">
-                  <h2>We're glad you worshipped with us!</h2>
+                  <h2>Followership Form</h2>
                   <p class="lead">
-                    Thank you for joining us at Manifestation Time Ministries.
-                    We believe your visit is important, and we would love to get
-                    to know you better.
+                    Whether you worshipped with us for the first time or you are
+                    ready to make Manifestation Time Ministries your church
+                    family, we would love to know you.
                   </p>
                   <p class="lead">
-                    Please complete the short form. It helps our follow-up team
-                    connect with you, answer your questions and make your
-                    experience with us more meaningful.
+                    Fill in your details below and our follow-up team will
+                    connect with you, answer your questions and help you take
+                    your next step with us.
                   </p>
                 </div>
                 <form
-                  class="form"
-                  data-form="first-timer"
+                  class="form ffollow"
+                  data-form="followership"
                   novalidate
-                  data-ok-title="Thank you for connecting with us!"
-                  data-ok-text="Your details have been received successfully. We are glad you worshipped with us. Our follow-up team looks forward to connecting with you. God bless you!"
+                  data-ok-title="Welcome! Your details have been received."
+                  data-ok-text="Thank you for filling the Followership Form. Our follow-up team will reach out to you soon. We are glad to have you. God bless you!"
                 >
-                  <p class="fgroup">Personal information</p>
+                  <p class="fgroup">Your details</p>
                   <div class="fld">
-                    <label for="ftName">Full name *</label
-                    ><input
-                      id="ftName"
-                      name="fullName"
-                      required
-                      autocomplete="name"
-                    /><span class="err">Please enter your full name</span>
-                  </div>
-                  <div class="fld">
-                    <label for="ftEmail">Email address</label
-                    ><input
-                      id="ftEmail"
-                      name="email"
-                      type="email"
-                      autocomplete="email"
-                    /><span class="err">Please enter a valid email</span>
-                  </div>
-                  <div class="fld">
-                    <label for="ftPhone">Phone number *</label>
-                    <div class="phone">
-                      <select name="countryCode" aria-label="Country code">
-                        <option>+234</option>
-                        <option>+233</option>
-                        <option>+44</option>
-                        <option>+1</option>
-                        <option>+27</option>
-                        <option>+254</option></select
-                      ><input
-                        id="ftPhone"
-                        name="phone"
-                        type="tel"
-                        required
-                        autocomplete="tel-national"
-                        placeholder="803 000 0000"
-                      />
-                    </div>
-                    <span class="err">Please enter your phone number</span>
-                  </div>
-                  <div class="fld">
-                    <span class="lbl">Gender</span>
-                    <div class="radios">
-                      <label
-                        ><input type="radio" name="gender" value="Male" />
-                        Male</label
-                      ><label
-                        ><input type="radio" name="gender" value="Female" />
-                        Female</label
-                      >
-                    </div>
-                  </div>
-                  <p class="fgroup">Help us know you better</p>
-                  <div class="row2">
-                    <div class="fld">
-                      <label for="ftHeard">How did you hear about us?</label
-                      ><select id="ftHeard" name="heardFrom">
-                        <option value="">Select an option</option>
-                        <option>Social Media</option>
-                        <option>Church Website</option>
-                        <option>A Friend</option>
-                        <option>A Colleague</option>
-                        <option>Family Member</option>
-                        <option>Walk-in / Passing By</option>
-                        <option>Other</option>
-                      </select>
-                    </div>
-                    <div class="fld">
-                      <label for="ftTime">Preferred time of call</label
-                      ><select id="ftTime" name="callTime">
-                        <option>Anytime</option>
-                        <option>8:00 AM – 12:00 Noon</option>
-                        <option>12:00 Noon – 3:00 PM</option>
-                        <option>3:00 PM – 6:00 PM</option>
-                        <option>6:00 PM – 8:00 PM</option>
-                      </select>
-                    </div>
-                  </div>
-                  <p class="fgroup">Stay connected</p>
-                  <div class="fld">
-                    <label class="check"
-                      ><input type="checkbox" name="followUpConsent" required />
-                      Yes, I'm happy for the follow-up team to contact me about
-                      my visit. *</label
-                    ><span class="err"
-                      >Please give consent so our team can follow up</span
-                    >
-                  </div>
-                  <label class="check"
-                    ><input type="checkbox" name="updatesConsent" /> Yes, I'd
-                    also like to receive updates about services, events and news
-                    from Manifestation Time Ministries.</label
-                  >
-                  <button class="btn magnetic" type="submit">
-                    Submit my details<svg class="ico arr">
-                      <use href="#i-arrow" />
-                    </svg>
-                  </button>
-                  <div class="ok" role="status"></div>
-                </form>
-              </div>
-            </div>
-
-            <div class="panel" data-panel="member">
-              <div class="fwrap">
-                <div class="fintro">
-                  <h2>Make Manifestation Time Ministries your church family</h2>
-                  <p class="lead">
-                    We believe that spiritual growth happens within a community
-                    of faith.
-                  </p>
-                  <p class="lead">
-                    Becoming a member is an opportunity to establish deeper
-                    connections, grow in God's Word, participate in church
-                    activities and become part of the vision and mandate of
-                    Manifestation Time Ministries.
-                  </p>
-                </div>
-                <form
-                  class="form"
-                  data-form="membership"
-                  novalidate
-                  data-ok-title="Welcome to the family!"
-                  data-ok-text="Thank you for taking this step. Your membership request has been received. Our church team will contact you with the next steps."
-                >
-                  <p class="fgroup">Personal information</p>
-                  <div class="row2">
-                    <div class="fld">
-                      <label for="mbName">Full name *</label
-                      ><input
-                        id="mbName"
-                        name="fullName"
-                        required
-                        autocomplete="name"
-                      /><span class="err">Please enter your full name</span>
-                    </div>
-                    <div class="fld">
-                      <label for="mbEmail">Email address</label
-                      ><input
-                        id="mbEmail"
-                        name="email"
-                        type="email"
-                        autocomplete="email"
-                      /><span class="err">Please enter a valid email</span>
-                    </div>
+                    <label for="fwName">Full name *</label
+                    ><input id="fwName" name="fullName" required autocomplete="name" /><span class="err">Please enter your full name</span>
                   </div>
                   <div class="row2">
                     <div class="fld">
-                      <label for="mbPhone">Phone number *</label
-                      ><input
-                        id="mbPhone"
-                        name="phone"
-                        type="tel"
-                        required
-                        autocomplete="tel"
-                        placeholder="+234"
-                      /><span class="err">Please enter your phone number</span>
+                      <label for="fwEmail">Email address</label
+                      ><input id="fwEmail" name="email" type="email" autocomplete="email" inputmode="email" /><span class="err">Please enter a valid email</span>
                     </div>
                     <div class="fld">
-                      <span class="lbl">Gender</span>
-                      <div class="radios">
-                        <label
-                          ><input type="radio" name="gender" value="Male" />
-                          Male</label
-                        ><label
-                          ><input type="radio" name="gender" value="Female" />
-                          Female</label
-                        >
+                      <label for="fwPhone">Phone number *</label>
+                      <div class="phone">
+                        <select name="countryCode" aria-label="Country code">
+                          <option>+234</option>
+                          <option>+233</option>
+                          <option>+44</option>
+                          <option>+1</option>
+                          <option>+27</option>
+                          <option>+254</option></select
+                        ><input id="fwPhone" name="phone" type="tel" required autocomplete="tel-national" inputmode="tel" placeholder="803 000 0000" />
                       </div>
+                      <span class="err">Please enter your phone number</span>
                     </div>
-                  </div>
-                  <div class="fld">
-                    <label for="mbAddr">Residential address</label
-                    ><input
-                      id="mbAddr"
-                      name="address"
-                      autocomplete="street-address"
-                    />
                   </div>
                   <div class="row2">
                     <div class="fld">
-                      <label for="mbDob">Date of birth (optional)</label
-                      ><input id="mbDob" name="dob" type="date" />
+                      <span class="lbl">Gender *</span>
+                      <div class="radios" role="radiogroup" aria-label="Gender">
+                        <label><input type="radio" name="gender" value="Male" required /> Male</label
+                        ><label><input type="radio" name="gender" value="Female" /> Female</label>
+                      </div>
+                      <span class="err">Please choose your gender</span>
                     </div>
                     <div class="fld">
-                      <label for="mbFirst"
-                        >Date you first worshipped with us</label
-                      ><input id="mbFirst" name="firstWorshipped" type="date" />
-                    </div>
-                  </div>
-                  <p class="fgroup">Church information</p>
-                  <div class="fld">
-                    <span class="lbl"
-                      >Have you completed the First Timer registration?</span
-                    >
-                    <div class="radios">
-                      <label
-                        ><input
-                          type="radio"
-                          name="firstTimerDone"
-                          value="Yes"
-                        />
-                        Yes</label
-                      ><label
-                        ><input type="radio" name="firstTimerDone" value="No" />
-                        No</label
-                      >
-                    </div>
-                  </div>
-                  <div class="fld">
-                    <span class="lbl"
-                      >Are you interested in joining a ministry?</span
-                    >
-                    <div class="radios wrap4">
-                      <label
-                        ><input
-                          type="checkbox"
-                          name="ministries"
-                          value="Women Ministry"
-                        />
-                        Women Ministry</label
-                      ><label
-                        ><input
-                          type="checkbox"
-                          name="ministries"
-                          value="Men Ministry"
-                        />
-                        Men Ministry</label
-                      ><label
-                        ><input
-                          type="checkbox"
-                          name="ministries"
-                          value="Youth Church"
-                        />
-                        Youth Church</label
-                      ><label
-                        ><input
-                          type="checkbox"
-                          name="ministries"
-                          value="Children Church (Parent/Guardian)"
-                        />
-                        Children Church (Parent/Guardian)</label
-                      ><label
-                        ><input
-                          type="checkbox"
-                          name="ministries"
-                          value="Tech & Media"
-                        />
-                        Tech &amp; Media</label
-                      ><label
-                        ><input
-                          type="checkbox"
-                          name="ministries"
-                          value="Not Sure Yet"
-                        />
-                        Not sure yet</label
-                      >
+                      <span class="lbl">Birthday *</span>
+                      <div class="bday">
+                        <select name="birthDay" required aria-label="Day of birthday">
+                          <option value="">Day</option>
+                          <option>1</option>
+                          <option>2</option>
+                          <option>3</option>
+                          <option>4</option>
+                          <option>5</option>
+                          <option>6</option>
+                          <option>7</option>
+                          <option>8</option>
+                          <option>9</option>
+                          <option>10</option>
+                          <option>11</option>
+                          <option>12</option>
+                          <option>13</option>
+                          <option>14</option>
+                          <option>15</option>
+                          <option>16</option>
+                          <option>17</option>
+                          <option>18</option>
+                          <option>19</option>
+                          <option>20</option>
+                          <option>21</option>
+                          <option>22</option>
+                          <option>23</option>
+                          <option>24</option>
+                          <option>25</option>
+                          <option>26</option>
+                          <option>27</option>
+                          <option>28</option>
+                          <option>29</option>
+                          <option>30</option>
+                          <option>31</option>
+                        </select>
+                        <select name="birthMonth" required aria-label="Month of birthday">
+                          <option value="">Month</option>
+                          <option>January</option>
+                          <option>February</option>
+                          <option>March</option>
+                          <option>April</option>
+                          <option>May</option>
+                          <option>June</option>
+                          <option>July</option>
+                          <option>August</option>
+                          <option>September</option>
+                          <option>October</option>
+                          <option>November</option>
+                          <option>December</option>
+                        </select>
+                      </div>
+                      <span class="err">Please choose a valid day and month</span>
                     </div>
                   </div>
                   <div class="fld">
-                    <label for="mbMsg">Additional message (optional)</label
-                    ><textarea id="mbMsg" name="message"></textarea>
+                    <label for="fwAddress">Residential address</label
+                    ><input id="fwAddress" name="address" autocomplete="street-address" placeholder="Street, area, city" />
                   </div>
                   <div class="fld">
-                    <label class="check"
-                      ><input type="checkbox" name="declaration" required /> I
-                      would like to become part of Manifestation Time Ministries
-                      and consent to being contacted by the designated church
-                      membership team regarding my registration. *</label
-                    ><span class="err"
-                      >Please confirm the membership declaration</span
-                    >
+                    <label for="fwTime">Preferred time for call</label
+                    ><select id="fwTime" name="callTime">
+                      <option value="">Select a time</option>
+                      <option>Anytime</option>
+                      <option>8:00 AM – 12:00 Noon</option>
+                      <option>12:00 Noon – 3:00 PM</option>
+                      <option>3:00 PM – 6:00 PM</option>
+                      <option>6:00 PM – 8:00 PM</option>
+                    </select>
                   </div>
+                  <div class="fld">
+                    <span class="lbl">Are you interested in joining a ministry?</span>
+                    <div class="radios wrap4 mins">
+                      <label><input type="checkbox" name="ministries" value="Women Ministry" /> Women Ministry</label>
+                      <label><input type="checkbox" name="ministries" value="Men Ministry" /> Men Ministry</label>
+                      <label><input type="checkbox" name="ministries" value="Youth Church" /> Youth Church</label>
+                      <label><input type="checkbox" name="ministries" value="Children Church (Parent/Guardian)" /> Children Church (Parent/Guardian)</label>
+                      <label><input type="checkbox" name="ministries" value="Tech & Media" /> Tech &amp; Media</label>
+                      <label><input type="checkbox" name="ministries" value="Not Sure Yet" /> Not sure yet</label>
+                    </div>
+                  </div>
+                  <p class="fnote">By submitting, you agree that our follow-up team may contact you.</p>
                   <button class="btn magnetic" type="submit">
-                    Submit membership request<svg class="ico arr">
-                      <use href="#i-arrow" />
-                    </svg>
+                    Submit<svg class="ico arr"><use href="#i-arrow" /></svg>
                   </button>
                   <div class="ok" role="status"></div>
                 </form>
@@ -2836,8 +2676,8 @@
                 <div class="acc-body">
                   <div>
                     <p>
-                      You can complete the membership registration form on our
-                      website or speak with the church administration.
+                      You can fill in the Followership Form on our website or speak
+                      with the church administration.
                     </p>
                   </div>
                 </div>
@@ -2914,12 +2754,11 @@
             <p>
               We only collect what you choose to give us in our forms: for
               example your name, phone number, email address and the details of
-              a prayer request, membership application, enquiry or gift.
+              a prayer request, Followership Form, enquiry or gift.
             </p>
             <h3>How we use it</h3>
             <p>
-              First-timer details go to our follow-up team. Membership
-              applications go to the membership team for review. Prayer and
+              Followership Form details go to our follow-up team. Prayer and
               counselling requests are seen only by authorised prayer and
               counselling personnel. We send service and event updates only if
               you tick the separate updates box.
@@ -2981,8 +2820,7 @@
           <div>
             <h4>Connect</h4>
             <ul>
-              <li><a href="#first-timer" data-link>First timer</a></li>
-              <li><a href="#membership" data-link>Become a member</a></li>
+              <li><a href="#followership" data-link>Followership form</a></li>
               <li><a href="#prayer" data-link>Prayer request</a></li>
               <li><a href="#counselling" data-link>Counselling</a></li>
               <li><a href="#join" data-link>Join a ministry</a></li>
@@ -3079,6 +2917,6 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/main.js?v=20261213c" defer></script>
+    <script src="js/main.js?v=20261213d" defer></script>
   </body>
 </html>

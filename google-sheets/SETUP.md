@@ -1,6 +1,6 @@
 # Website forms → Google Sheet (about 10 minutes)
 
-Every form on the website (First Timer, Become a Member, Prayer Request, Counselling, Join a Ministry, Plan a Visit, Contact) will save into one Google Sheet. Each form gets its own tab.
+Every form on the website (Followership Form, Prayer Request, Counselling, Join a Ministry, Plan a Visit, Contact) will save into one Google Sheet. Each form gets its own tab.
 
 ## 1. Create the sheet
 
@@ -41,8 +41,7 @@ To check that the script is live, open the Web app URL in a browser. It should s
 
 | Tab | From |
 |---|---|
-| First Timers | /connect/first-timer |
-| Membership | /connect/membership |
+| Followership | /connect/followership (the old first-timer and membership links open it too) |
 | Prayer Requests | /connect/prayer |
 | Counselling | /connect/counselling |
 | Join a Ministry | /connect/join and the ministry buttons |

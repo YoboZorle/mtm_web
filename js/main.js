@@ -192,13 +192,14 @@
       "assets/custom/community.jpg",
     ], // WELCOME HOME: the 4 floating images (top-left, top-right, bottom-left, bottom-right)
     nextSteps: {
+      follow: "assets/custom/first_timer.jpeg", // Followership form
       first: "assets/custom/first_timer.jpeg",
       member: "assets/custom/member.jpg",
       prayer: "assets/custom/prayer.jpg",
       join: "assets/custom/join.jpg",
       counsel: "",
       wa: "assets/custom/community.jpg",
-    }, // NEXT STEPS rows + hover image: First timer, Become a member, Prayer request, Join a ministry, Counselling, WhatsApp
+    }, // NEXT STEPS rows + hover image: Followership form, Prayer request, Join a ministry, Counselling, WhatsApp
     ministries: {
       women: "assets/custom/woman.jpg",
       youth: "assets/custom/youths.jpg",
@@ -318,22 +319,13 @@
 
   const connectOpts = [
     {
-      id: "first",
-      href: "#first-timer",
+      id: "follow",
+      href: "#followership",
       icon: "i-user",
       img: "photo-1593678820334-91d5f99be314",
-      t: "First timer",
-      d: "Worshipped with us for the first time? We would be glad to know you better.",
-      h: "Let us know you visited so our team can welcome you personally.",
-    },
-    {
-      id: "member",
-      href: "#membership",
-      icon: "i-home",
-      img: "photo-1686354714602-e45b401b327b",
-      t: "Become a member",
-      d: "Make Manifestation Time Ministries your church family.",
-      h: "Commit to a church family and grow with us in faith and service.",
+      t: "Followership form",
+      d: "New here or ready to make MTM your church family? Share your details and our team will connect with you.",
+      h: "First time with us or ready to belong? Let our follow-up team connect with you.",
     },
     {
       id: "prayer",
@@ -944,7 +936,7 @@
     !/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
   const GIVE_PATH = /^(.*\/)give\/(offering|thanksgiving|project)\/?$/;
   const CONNECT_PATH =
-    /^(.*\/)connect\/(first-timer|membership|join|prayer|counselling)\/?$/;
+    /^(.*\/)connect\/(followership|first-timer|membership|join|prayer|counselling)\/?$/;
   // every page has its own address on the live site: /about, /services, /contact …
   const PAGE_PATH =
     /^(.*\/)(about|ministries|services|connect|events|give|contact|privacy)\/?$/;
@@ -955,19 +947,23 @@
       location.pathname.replace(/[^/]*$/, ""),
     ])[1];
   // Connect forms: link slug <-> form tab
+  // (old /connect/first-timer and /connect/membership links open the Followership form)
   const CF = {
-    "first-timer": "first",
-    membership: "member",
+    followership: "follow",
+    "first-timer": "follow",
+    membership: "follow",
     join: "join",
     prayer: "prayer",
     counselling: "counsel",
   };
-  const CF_SLUG = Object.fromEntries(
-    Object.entries(CF).map(([s, t]) => [t, s]),
-  );
+  const CF_SLUG = {
+    follow: "followership",
+    join: "join",
+    prayer: "prayer",
+    counsel: "counselling",
+  };
   const CF_TITLE = {
-    first: "First Timer Registration",
-    member: "Become a Member",
+    follow: "Followership Form",
     join: "Join a Ministry",
     prayer: "Prayer Request",
     counsel: "Counselling",
@@ -1332,8 +1328,9 @@
   const pages = $$(".page"),
     names = pages.map((p) => p.dataset.page);
   const ALIAS = {
-    "first-timer": ["connect", "first"],
-    membership: ["connect", "member"],
+    followership: ["connect", "follow"],
+    "first-timer": ["connect", "follow"],
+    membership: ["connect", "follow"],
     prayer: ["connect", "prayer"],
     counselling: ["connect", "counsel"],
     join: ["connect", "join"],
@@ -1369,7 +1366,7 @@
   function urlFor(hash) {
     const m = hash.match(/^give-(offering|thanksgiving|project)$/);
     if (PRETTY && m) return BASE + "give/" + m[1];
-    if (PRETTY && CF[hash]) return BASE + "connect/" + hash;
+    if (PRETTY && CF[hash]) return BASE + "connect/" + CF_SLUG[CF[hash]];
     if (PRETTY && hash === "home") return BASE;
     if (PRETTY && names.includes(hash)) return BASE + hash;
     return (PRETTY ? BASE : "") + "#" + hash;
@@ -1454,7 +1451,7 @@
     ],
     connect: [
       "Connect With Us | Manifestation Time Ministries",
-      "First timer registration, membership, prayer requests, counselling and joining a ministry. Take your next step with Manifestation Time Ministries.",
+      "The Followership Form, prayer requests, counselling and joining a ministry. Take your next step with Manifestation Time Ministries.",
     ],
     events: [
       "Events & Programmes | Manifestation Time Ministries",
@@ -1474,8 +1471,7 @@
     ],
   };
   const CF_DESC = {
-    first: "Worshipped with us for the first time? Complete the short first timer form so our follow-up team can welcome you personally.",
-    member: "Become a member of Manifestation Time Ministries and grow with us in faith, fellowship and service.",
+    follow: "New to Manifestation Time Ministries or ready to make it your church family? Fill in the Followership Form and our follow-up team will connect with you.",
     join: "Join the Women Ministry, Men Ministry, Youth Church, Children Church or Tech & Media at Manifestation Time Ministries.",
     prayer: "Send a prayer request to the Manifestation Time Ministries prayer team. We will stand with you in faith.",
     counsel: "Request confidential pastoral counselling from Manifestation Time Ministries.",
@@ -2018,11 +2014,21 @@
       return false;
     }
   }
+  const MONTH_DAYS = { January: 31, February: 29, March: 31, April: 30, May: 31, June: 30, July: 31, August: 31, September: 30, October: 31, November: 30, December: 31 };
   function validate(form) {
     let first = null;
     $$("[required]", form).forEach((i) => {
-      const v = i.type === "checkbox" ? i.checked : i.value.trim();
-      const bad = !v;
+      const v =
+        i.type === "checkbox"
+          ? i.checked
+          : i.type === "radio"
+            ? !!form.querySelector(`input[name="${i.name}"]:checked`)
+            : i.value.trim();
+      let bad = !v;
+      if (i.name === "birthDay" || i.name === "birthMonth") {
+        const d = +form.elements.birthDay.value, m = form.elements.birthMonth.value;
+        bad = !d || !m || d > MONTH_DAYS[m];
+      }
       i.closest(".fld")?.classList.toggle("bad", bad);
       if (bad && !first) first = i;
     });
@@ -2043,6 +2049,15 @@
       o.phone = `${o.countryCode} ${o.phone}`;
       delete o.countryCode;
     }
+    if (o.birthDay && o.birthMonth) {
+      const { birthDay: d, birthMonth: m, ...rest } = o; // keep column order: birthday where the fields were
+      const out = {};
+      for (const k of Object.keys(o)) {
+        if (k === "birthDay") out.birthday = `${d} ${m}`;
+        else if (k !== "birthMonth") out[k] = rest[k];
+      }
+      return out;
+    }
     return o;
   }
   document.addEventListener("input", (e) => {
@@ -2055,8 +2070,14 @@
   });
   $$("form[data-form]").forEach((form) =>
     form.insertAdjacentHTML(
+      "beforeend",
+      '<div class="f-loading" aria-hidden="true"><div class="f-l-in"><span class="f-spin"></span><b>Sending your details…</b></div></div>',
+    ),
+  );
+  $$("form[data-form]").forEach((form) =>
+    form.insertAdjacentHTML(
       "afterbegin",
-      '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">',
+      '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none">',
     ),
   );
   $$("form[data-form]").forEach((form) =>
@@ -2065,13 +2086,22 @@
       if (!validate(form)) return;
       const btn = $("button[type=submit]", form),
         ok = $(".ok", form);
+      if (form.classList.contains("sending")) return;
+      ok.classList.remove("on", "warn");
+      ok.textContent = "";
+      const data = formData(form);
       btn.disabled = true;
       btn.classList.add("busy");
-      const sent = await deliver(form.dataset.form, formData(form), form);
+      form.classList.add("sending");
+      form.setAttribute("aria-busy", "true");
+      const sent = await deliver(form.dataset.form, data, form);
       btn.disabled = false;
       btn.classList.remove("busy");
+      form.classList.remove("sending");
+      form.removeAttribute("aria-busy");
       if (sent) {
         form.innerHTML = `<div class="done"><span class="opt-ic"><svg class="ico"><use href="#i-check"/></svg></span><h3>${esc(form.dataset.okTitle || "Thank you!")}</h3><p>${esc(form.dataset.okText || "Your details have been received.")}</p></div>`;
+        form.classList.add("is-done");
         form.scrollIntoView({
           behavior: reduce ? "auto" : "smooth",
           block: "center",
