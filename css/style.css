@@ -7810,3 +7810,45 @@ a.gcat{text-decoration:none;color:var(--ink);position:relative}
 .gh-sub {
   text-wrap: balance;
 }
+
+/* v13 — church logo (photo-based PNG/WebP) in place of the drawn mark */
+img.logo, img.glogo, img.mark, img.ps-mark, img.bk-mark {
+  object-fit: contain;
+  display: block;
+}
+.brand img.logo {
+  width: 42px;
+  height: 46px;
+  flex: none;
+}
+.gh-brand img.glogo {
+  width: 46px;
+  height: 50px;
+  flex: none;
+}
+.ftr .brand img.logo {
+  width: 52px;
+  height: 57px;
+}
+@media (max-width: 900px) {
+  .brand img.logo {
+    width: 36px;
+    height: 40px;
+  }
+}
+.loader img.mark {
+  width: 96px;
+  height: 105px;
+}
+.curtain img.mark {
+  width: 72px;
+  height: 79px;
+}
+img.ps-mark {
+  width: 58px;
+  height: 64px;
+}
+img.bk-mark {
+  width: clamp(32px, 8vw, 42px);
+  height: clamp(35px, 8.8vw, 46px);
+}

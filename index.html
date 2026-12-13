@@ -45,8 +45,9 @@
     <meta name="twitter:image" content="https://joinmtm.org/assets/og-image.jpg" />
 
     <!-- Icons and app install -->
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="apple-mobile-web-app-title" content="MTM" />
@@ -71,7 +72,7 @@
    "slogan": "One word from God can change all your wasted years of struggle for better!",
    "description": "Manifestation Time Ministries is a Christ-centred church in Port Harcourt, Rivers State, Nigeria, raised by God to declare His people free from all forms of satanic afflictions, oppressions and bondage, and to empower them to manifest their full potential in Christ Jesus through the Word and the Spirit.",
    "url": "https://joinmtm.org/",
-   "logo": "https://joinmtm.org/assets/icons/icon-512.png",
+   "logo": "https://joinmtm.org/assets/logo/mtm-logo-512.png",
    "image": "https://joinmtm.org/assets/og-image.jpg",
    "address": {
     "@type": "PostalAddress",
@@ -266,7 +267,7 @@
         if (m) document.write('<base href="' + m[1] + '">');
       })();
     </script>
-    <link rel="stylesheet" href="css/style.css?v=20261213" />
+    <link rel="stylesheet" href="css/style.css?v=20261213b" />
     <script>
       addEventListener(
         "error",
@@ -478,7 +479,7 @@
 
     <div class="loader" id="loader" aria-hidden="true">
       <div>
-        <svg class="mark"><use href="#mark" /></svg>
+        <img class="mark" src="assets/logo/mtm-logo-192.webp" alt="" width="160" height="175" decoding="async" />
         <p>Manifestation Time</p>
       </div>
     </div>
@@ -486,7 +487,7 @@
     <div class="cursor" id="cursor"></div>
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="curtain" id="curtain">
-      <svg class="mark"><use href="#mark" /></svg>
+      <img class="mark" src="assets/logo/mtm-logo-192.webp" alt="" width="160" height="175" decoding="async" />
     </div>
 
     <!-- Header -->
@@ -498,7 +499,7 @@
           data-link
           aria-label="Manifestation Time Ministries home"
         >
-          <svg><use href="#mark" /></svg>
+          <img class="logo" src="assets/logo/mtm-logo-192.webp" alt="" width="160" height="175" decoding="async" />
           <span><b>Manifestation Time</b><small>Ministries</small></span>
         </a>
         <nav class="nav" aria-label="Main">
@@ -590,14 +591,7 @@
             <canvas class="motes" id="motes"></canvas>
             <div class="gh-top">
               <a class="gh-brand" href="#home" data-link
-                ><svg class="gstar" viewBox="0 0 40 40" aria-hidden="true">
-                  <path
-                    d="M20 2v36M2 20h36M7.3 7.3l25.4 25.4M32.7 7.3 7.3 32.7"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                  /></svg
-                ><span>Manifestation Time<br />Ministries</span></a
+                ><img class="glogo" src="assets/logo/mtm-logo-192.webp" alt="" width="160" height="175" decoding="async" /><span>Manifestation Time<br />Ministries</span></a
               >
               <div class="gh-soc" id="ghSoc"></div>
             </div>
@@ -988,7 +982,7 @@
             />
           </div>
           <div class="ps-txt" data-reveal="right">
-            <svg class="ps-mark"><use href="#mark" /></svg>
+            <img class="ps-mark" src="assets/logo/mtm-logo-192.webp" alt="" width="160" height="175" decoding="async" />
             <h2 class="spaced">Our lead pastor</h2>
             <p>
               Called to declare God's people free and to teach the Word with clarity and conviction, he leads Manifestation Time Ministries in its God-given mandate.
@@ -1415,7 +1409,7 @@
             />
           </div>
           <div class="ps-txt" data-reveal="right">
-            <svg class="ps-mark"><use href="#mark" /></svg>
+            <img class="ps-mark" src="assets/logo/mtm-logo-192.webp" alt="" width="160" height="175" decoding="async" />
             <h2 class="spaced">Our lead pastor</h2>
             <p>
               Through the grace and calling of God, our Lead Pastor provides
@@ -2956,8 +2950,7 @@
       <div class="wrap">
         <div class="ftr-hero">
           <a class="brand" href="#home" data-link
-            ><svg><use href="#mark" /></svg
-            ><span><b>Manifestation Time</b><small>Ministries</small></span></a
+            ><img class="logo" src="assets/logo/mtm-logo-192.webp" alt="" width="160" height="175" decoding="async" /><span><b>Manifestation Time</b><small>Ministries</small></span></a
           >
           <p class="ftr-tag">
             Proclaiming freedom. Teaching the Word. Empowering believers.
@@ -3086,6 +3079,6 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/main.js?v=20261213" defer></script>
+    <script src="js/main.js?v=20261213b" defer></script>
   </body>
 </html>

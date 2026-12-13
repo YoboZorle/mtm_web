@@ -1007,7 +1007,7 @@
     const card = $("#bankCard");
     card.className = `bank bk-${slug}`;
     card.innerHTML = `
-    <div class="bk-row1"><span class="bk-label">${esc(g.label)}</span><svg class="bk-mark" aria-hidden="true"><use href="#mark"/></svg></div>
+    <div class="bk-row1"><span class="bk-label">${esc(g.label)}</span><img class="bk-mark" src="assets/logo/mtm-logo-192.webp" alt="" aria-hidden="true" /></div>
     <div class="bk-row2">${chip}</div>
     <div class="bk-num-wrap"><small>Account number</small><div class="num${acct ? "" : " bk-empty"}">${acct ? esc(acctFmt) : "Account number coming soon"}</div></div>
     <div class="bk-row3"><div class="bk-who"><small>Account name</small><b>${esc(B.accountName || "Manifestation Time Ministries")}</b><small class="bk-bank">${esc(B.name || "Bank name to be added")}</small></div>
