@@ -267,7 +267,7 @@
         if (m) document.write('<base href="' + m[1] + '">');
       })();
     </script>
-    <link rel="stylesheet" href="css/style.css?v=20261213d" />
+    <link rel="stylesheet" href="css/style.css?v=20261214" />
     <script>
       addEventListener(
         "error",
@@ -1917,16 +1917,32 @@
                     <label for="fwAddress">Residential address</label
                     ><input id="fwAddress" name="address" autocomplete="street-address" placeholder="Street, area, city" />
                   </div>
-                  <div class="fld">
-                    <label for="fwTime">Preferred time for call</label
-                    ><select id="fwTime" name="callTime">
-                      <option value="">Select a time</option>
-                      <option>Anytime</option>
-                      <option>8:00 AM – 12:00 Noon</option>
-                      <option>12:00 Noon – 3:00 PM</option>
-                      <option>3:00 PM – 6:00 PM</option>
-                      <option>6:00 PM – 8:00 PM</option>
-                    </select>
+                  <p class="fgroup">Help us know you better</p>
+                  <div class="row2">
+                    <div class="fld">
+                      <label for="fwHeard">How did you hear about us?</label
+                      ><select id="fwHeard" name="heardFrom">
+                        <option value="">Select an option</option>
+                        <option>Social Media</option>
+                        <option>Church Website</option>
+                        <option>A Friend</option>
+                        <option>A Colleague</option>
+                        <option>Family Member</option>
+                        <option>Walk-in / Passing By</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div class="fld">
+                      <label for="fwTime">Preferred time of call</label
+                      ><select id="fwTime" name="callTime">
+                        <option value="">Select a time</option>
+                        <option>Anytime</option>
+                        <option>8:00 AM – 12:00 Noon</option>
+                        <option>12:00 Noon – 3:00 PM</option>
+                        <option>3:00 PM – 6:00 PM</option>
+                        <option>6:00 PM – 8:00 PM</option>
+                      </select>
+                    </div>
                   </div>
                   <div class="fld">
                     <span class="lbl">Are you interested in joining a ministry?</span>
@@ -1934,7 +1950,7 @@
                       <label><input type="checkbox" name="ministries" value="Women Ministry" /> Women Ministry</label>
                       <label><input type="checkbox" name="ministries" value="Men Ministry" /> Men Ministry</label>
                       <label><input type="checkbox" name="ministries" value="Youth Church" /> Youth Church</label>
-                      <label><input type="checkbox" name="ministries" value="Children Church (Parent/Guardian)" /> Children Church (Parent/Guardian)</label>
+                      <label><input type="checkbox" name="ministries" value="Children Church (Parent/Guardian)" /> Children Church (Parent/<wbr />Guardian)</label>
                       <label><input type="checkbox" name="ministries" value="Tech & Media" /> Tech &amp; Media</label>
                       <label><input type="checkbox" name="ministries" value="Not Sure Yet" /> Not sure yet</label>
                     </div>
@@ -2917,6 +2933,6 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/main.js?v=20261213d" defer></script>
+    <script src="js/main.js?v=20261214" defer></script>
   </body>
 </html>

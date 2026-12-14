@@ -7944,3 +7944,5 @@ img.bk-mark {
   padding: 36px 16px;
   text-align: center;
 }
+.ffollow .mins label { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 420px) { .ffollow .mins label { font-size: 13.5px; gap: 7px; padding: 10px; } }
