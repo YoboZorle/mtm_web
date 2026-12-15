@@ -252,6 +252,15 @@
 }
     </script>
     <script type="application/ld+json" id="ld-events"></script>
+    <!-- start the logo and the first hero photo immediately -->
+    <link rel="preload" as="image" href="assets/logo/mtm-logo-192.webp" type="image/webp" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      imagesizes="100vw"
+      imagesrcset="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&q=78&w=480 480w, https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&q=78&w=800 800w, https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&q=78&w=1200 1200w, https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&q=78&w=1800 1800w, https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&q=78&w=2600 2600w"
+    />
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
     <link rel="preconnect" href="https://videos.pexels.com" crossorigin />
     <meta name="theme-color" content="#1c140e" />
@@ -267,12 +276,19 @@
         if (m) document.write('<base href="' + m[1] + '">');
       })();
     </script>
-    <link rel="stylesheet" href="css/style.css?v=20261214" />
+    <link rel="stylesheet" href="css/style.css?v=20261215" />
     <script>
       addEventListener(
         "error",
         function (e) {
           var t = e.target;
+          // a light web copy is missing: load the original photo
+          if (t && t.tagName === "IMG" && t.dataset.orig && !t.dataset.o1) {
+            t.dataset.o1 = 1;
+            t.removeAttribute("srcset");
+            t.src = t.dataset.orig;
+            return;
+          }
           if (t && t.tagName === "IMG" && t.dataset.local && !t.dataset.fb) {
             t.dataset.fb = 1;
             t.removeAttribute("srcset");
@@ -581,7 +597,7 @@
               alt="Sunlight in a church sanctuary"
               fetchpriority="high"
               loading="eager"
-              decoding="async"
+              decoding="sync"
             />
             <div class="gh-shade"></div>
             <div class="gh-rays" aria-hidden="true">
@@ -2933,6 +2949,6 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/main.js?v=20261214" defer></script>
+    <script src="js/main.js?v=20261215" defer></script>
   </body>
 </html>

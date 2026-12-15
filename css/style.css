@@ -7946,3 +7946,284 @@ img.bk-mark {
 }
 .ffollow .mins label { min-width: 0; overflow-wrap: break-word; }
 @media (max-width: 420px) { .ffollow .mins label { font-size: 13.5px; gap: 7px; padding: 10px; } }
+
+/* v15 — bank cards: real card proportions, uniform at every size */
+.bcard {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+.bc {
+  position: relative;
+  aspect-ratio: 1.586 / 1;
+  border-radius: clamp(14px, 4.4cqi, 20px);
+  padding: 6.4cqi 7cqi;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  align-items: start;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f5ecdf;
+  background: linear-gradient(135deg, #3b2716 0%, #1c130b 52%, #2c1c0f 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 22px 44px -18px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.bc::before { /* soft light sweep */
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 90%;
+  height: 120%;
+  background: radial-gradient(closest-side, rgba(217, 162, 95, 0.28), transparent 70%);
+  z-index: -1;
+}
+.bc::after { /* fine edge */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+}
+.bc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4cqi; }
+.bc-id { display: grid; gap: 1.2cqi; min-width: 0; }
+.bc-id b {
+  font-size: 3.3cqi;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e3b06e;
+  white-space: nowrap;
+}
+.bc-id span {
+  font-size: 2.6cqi;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bc-logo { width: 10.5cqi; height: auto; aspect-ratio: 160 / 175; object-fit: contain; flex: none; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35)); }
+.bc-chip { display: flex; align-items: center; gap: 2cqi; align-self: center; color: currentColor; }
+.bc-chip .bk-chip { width: 11.5cqi; height: auto; }
+.bc-chip .bk-wave { width: 5cqi; height: auto; opacity: 0.7; }
+.bc-num {
+  font-size: 7.6cqi;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+.bc-name {
+  margin-top: 4.4cqi;
+  font-size: 3.5cqi;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.92;
+}
+.bc-empty .bc-num { font-size: 5.6cqi; letter-spacing: 0.04em; opacity: 0.8; }
+/* themes */
+.bc-thanksgiving .bc { color: #2a1b0e; background: linear-gradient(135deg, #fbf1dc 0%, #efd6a4 55%, #dcb373 100%); }
+.bc-thanksgiving .bc::before { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.7), transparent 70%); }
+.bc-thanksgiving .bc-id b { color: #8a5a22; }
+.bc-thanksgiving .bc-num { text-shadow: none; }
+.bc-project .bc {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 7cqi 7cqi,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 7cqi 7cqi,
+    linear-gradient(140deg, #26221e 0%, #121010 60%, #1f1a15 100%);
+}
+/* copy button under the card */
+.bc-copy {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--ink);
+  font: 600 14px "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, transform 0.2s;
+}
+.bc-copy .ico { width: 17px; height: 17px; color: #d9a25f; }
+.bc-copy:hover { border-color: #d9a25f; }
+.bc-copy:active { transform: scale(0.97); }
+.bc-copy.copied { border-color: #3fae6a; }
+.bc-soon { margin: 0; text-align: center; font-size: 14px; color: var(--muted); }
+.bcard.swap .bc { animation: cardSwap 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.givebox .gdetail .gd-desc { margin-bottom: 16px; }
+.bc-soon { min-height: 44px; display: grid; place-items: center; }
+
+/* v16 — forms: compact, consistent and professional on every screen */
+.form { gap: 18px; }
+.form .fld { gap: 8px; }
+.form .fld > label,
+.form .lbl { font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.35; }
+.form .fld input:not([type="checkbox"]):not([type="radio"]),
+.form .fld select,
+.form .fld textarea,
+.form .phone select,
+.form .phone input,
+.form .bday select {
+  min-height: 48px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background-color: var(--bg);
+  font-size: 16px; /* 16px stops iPhones zooming in while typing */
+  line-height: 1.4;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.form .fld textarea { min-height: 112px; line-height: 1.55; }
+.form ::placeholder { color: color-mix(in srgb, var(--ink) 38%, transparent); }
+/* one clean dropdown arrow everywhere */
+.form select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 38px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9a25f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  text-overflow: ellipsis;
+}
+.form .fld input:not([type="checkbox"]):not([type="radio"]):focus,
+.form .fld select:focus,
+.form .fld textarea:focus,
+.form .phone select:focus,
+.form .phone input:focus,
+.form .bday select:focus {
+  outline: 0;
+  border-color: #d9a25f;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #d9a25f 22%, transparent);
+}
+.form .fgroup { margin: 6px 0 -4px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11.5px; }
+.form > .fgroup:first-of-type { padding-top: 0; border-top: 0; margin-top: 0; }
+.form .phone { grid-template-columns: 92px minmax(0, 1fr); gap: 8px; }
+.form .fld .err { font-size: 12.5px; font-weight: 600; }
+
+/* choices: compact pills with a small dot or tick */
+.form .radios { display: flex; flex-wrap: wrap; gap: 8px; }
+.form .radios label,
+.ffollow .mins label,
+.ffollow .radios[role="radiogroup"] label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 8px 15px 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.form .radios label:hover { border-color: color-mix(in srgb, #d9a25f 55%, var(--line)); }
+.form .radios label:active { transform: scale(0.98); }
+.form .radios label:has(input:checked) {
+  border-color: #d9a25f;
+  background: color-mix(in srgb, #d9a25f 13%, var(--bg));
+}
+.form .radios label:has(input:focus-visible) { box-shadow: 0 0 0 3px color-mix(in srgb, #d9a25f 30%, transparent); }
+.form .radios input,
+.form .check input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 42%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+.form .radios input[type="checkbox"],
+.form .check input { border-radius: 5px; }
+.form .radios input::after,
+.form .check input::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #120d09;
+  transform: scale(0);
+  transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.form .radios input[type="checkbox"]::after,
+.form .check input::after {
+  width: 9px;
+  height: 5px;
+  border-radius: 0;
+  background: none;
+  border-left: 2px solid #120d09;
+  border-bottom: 2px solid #120d09;
+  transform: translateY(-1px) rotate(-45deg) scale(0);
+}
+.form .radios input:checked,
+.form .check input:checked { background: #d9a25f; border-color: #d9a25f; }
+.form .radios input:checked::after { transform: scale(1); }
+.form .radios input[type="checkbox"]:checked::after,
+.form .check input:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+.form .fld.bad .radios label { border-color: color-mix(in srgb, #d4203b 60%, var(--line)); }
+
+/* Followership: gender as two equal pills, ministries as wrapping pills */
+.ffollow .radios[role="radiogroup"] { display: grid; grid-template-columns: 1fr 1fr; }
+.ffollow .radios[role="radiogroup"] label { justify-content: center; }
+.ffollow .mins { display: flex !important; flex-wrap: wrap; gap: 8px; }
+.ffollow .mins label { font-size: 14px !important; padding: 8px 15px 8px 12px !important; }
+
+/* consent lines: small, quiet, easy to tap */
+.form .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--muted);
+  cursor: pointer;
+}
+.form .check input { width: 18px; height: 18px; margin-top: 1px; }
+.form .fld.bad .check input { border-color: #d4203b; }
+
+.form .btn[type="submit"] { min-height: 50px; margin-top: 4px; }
+@media (max-width: 600px) {
+  .form { gap: 16px; padding: 20px 18px 22px; }
+  .form .row2 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .form .btn[type="submit"] { width: 100%; justify-content: center; }
+  .ffollow .radios[role="radiogroup"] label { padding-left: 10px; padding-right: 10px; }
+}
+.form .radios input,
+.form .check input,
+.form .fld .radios input,
+.form .fld .check input { min-height: 0; max-height: none; padding: 0; box-shadow: none; }
+.form .radios input { width: 17px; height: 17px; }
+.form .check input { width: 18px; height: 18px; }
+.form .fld { align-content: start; }
+.form .radios { align-items: flex-start; align-content: flex-start; }

@@ -1,21 +1,57 @@
 {
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "https://selar.com/m/isaacperes",
+      "permanent": false
+    },
+    {
+      "source": "/shop/",
+      "destination": "https://selar.com/m/isaacperes",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/:page(about|ministries|services|connect|events|give|contact|privacy)", "destination": "/index.html" },
-    { "source": "/:page(about|ministries|services|connect|events|give|contact|privacy)/", "destination": "/index.html" },
-    { "source": "/give/:category(offering|thanksgiving|project)", "destination": "/index.html" },
-    { "source": "/connect/:form(followership|first-timer|membership|join|prayer|counselling)", "destination": "/index.html" }
+    {
+      "source": "/:page(about|ministries|services|connect|events|give|contact|privacy)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:page(about|ministries|services|connect|events|give|contact|privacy)/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/give/:category(offering|thanksgiving|project)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/connect/:form(followership|first-timer|membership|join|prayer|counselling)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     },
     {
       "source": "/llms.txt",
-      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
     }
   ]
 }

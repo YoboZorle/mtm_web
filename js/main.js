@@ -107,7 +107,7 @@
   const saveData = !!(
     navigator.connection &&
     (navigator.connection.saveData ||
-      /2g/.test(navigator.connection.effectiveType || ""))
+      /(^|-)(2g|3g)$/.test(navigator.connection.effectiveType || ""))
   );
   const small = () => innerWidth < 700;
   const naira = (n) => "₦" + Math.round(n).toLocaleString("en-NG");
@@ -210,12 +210,28 @@
   };
   const isVid = (s) => /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(s || "");
   // a custom photo or video; if the file can't load, the original stock photo shows instead
-  const mediaTag = (src, alt, fallback = "", extra = "") =>
-    isVid(src)
-      ? `<video class="cm" src="${esc(src)}" muted loop playsinline autoplay preload="metadata" data-cm-video data-fallback="${esc(fallback)}" aria-label="${esc(alt)}" ${extra}></video>`
+  // Fast photos: each photo in assets/custom/ has light web copies in assets/custom/web/
+  // (640, 1080 and 1600 px wide). The browser picks the right size for the screen; if a web
+  // copy is missing (e.g. a newly added photo), the original file loads instead.
+  const webPhoto = (src) => {
+    const m = /^assets\/custom\/([^/]+)\.(jpe?g|png|webp)$/i.exec(src || "");
+    if (!m) return null;
+    const b = `assets/custom/web/${m[1]}`;
+    return {
+      src: `${b}-1080.webp`,
+      srcset: `${b}-640.webp 640w, ${b}-1080.webp 1080w, ${b}-1600.webp 1600w`,
+    };
+  };
+  const mediaTag = (src, alt, fallback = "", extra = "", sizes = "(max-width: 700px) 100vw, 50vw") => {
+    if (isVid(src))
+      return `<video class="cm" src="${esc(src)}" muted loop playsinline autoplay preload="metadata" data-cm-video data-fallback="${esc(fallback)}" aria-label="${esc(alt)}" ${extra}></video>`;
+    const w = webPhoto(src);
+    return w
+      ? `<img class="cm" src="${w.src}" srcset="${w.srcset}" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async" data-orig="${esc(src)}" data-local="${esc(fallback)}" ${extra}>`
       : `<img class="cm" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" data-local="${esc(fallback)}" ${extra}>`;
+  };
   const picOr = (custom, n, alt = "", sizes) =>
-    custom ? mediaTag(custom, alt, U(n, 1200)) : pic(n, alt, sizes);
+    custom ? mediaTag(custom, alt, U(n, 1200), "", sizes || undefined) : pic(n, alt, sizes);
   // custom video that fails to load -> swap in the fallback photo
   addEventListener(
     "error",
@@ -701,10 +717,14 @@
             fvid.hidden = true;
             fimg.hidden = false;
             delete fimg.dataset.fb;
+            delete fimg.dataset.o1;
             fimg.dataset.local = r.dataset.custom
               ? IMG(r.dataset.img, 1)
               : "assets/friends.webp";
-            fimg.src = r.dataset.custom || IMG(r.dataset.img, 1);
+            const wp = webPhoto(r.dataset.custom);
+            if (wp) fimg.dataset.orig = r.dataset.custom;
+            else delete fimg.dataset.orig;
+            fimg.src = (wp && wp.src) || r.dataset.custom || IMG(r.dataset.img, 1);
           }
         }
         fl.classList.add("on");
@@ -717,11 +737,12 @@
       addEventListener("load", () =>
         setTimeout(
           () =>
+            matchMedia("(hover: hover)").matches &&
             connectOpts.forEach((o) => {
               const c = MEDIA.nextSteps[o.id];
               if (c && isVid(c)) return;
               const p = new Image();
-              p.src = c || IMG(o.img, 1);
+              p.src = (c && webPhoto(c)?.src) || c || IMG(o.img, 1);
             }),
           1500,
         ),
@@ -915,6 +936,8 @@
   }
 
   // Shop links -> Selar store (new tab). No link yet -> friendly message.
+  // joinmtm.org/#shop also goes straight to the store
+  if (location.hash === "#shop" && CONFIG.selarStore) location.replace(CONFIG.selarStore);
   $$("[data-store]").forEach((a) => {
     if (CONFIG.selarStore) {
       a.href = CONFIG.selarStore;
@@ -1001,17 +1024,20 @@
       x.setAttribute("aria-current", on ? "true" : "false");
     });
     const card = $("#bankCard");
-    card.className = `bank bk-${slug}`;
+    card.className = `bcard bc-${slug}${acct ? "" : " bc-empty"}`;
     card.innerHTML = `
-    <div class="bk-row1"><span class="bk-label">${esc(g.label)}</span><img class="bk-mark" src="assets/logo/mtm-logo-192.webp" alt="" aria-hidden="true" /></div>
-    <div class="bk-row2">${chip}</div>
-    <div class="bk-num-wrap"><small>Account number</small><div class="num${acct ? "" : " bk-empty"}">${acct ? esc(acctFmt) : "Account number coming soon"}</div></div>
-    <div class="bk-row3"><div class="bk-who"><small>Account name</small><b>${esc(B.accountName || "Manifestation Time Ministries")}</b><small class="bk-bank">${esc(B.name || "Bank name to be added")}</small></div>
-      <button class="copy" data-copy="${esc(acct)}" aria-label="Copy ${esc(g.label)} account number"><svg class="ico"><use href="#i-copy"/></svg><span>Copy</span></button></div>`;
+    <div class="bc" role="group" aria-label="${esc(g.label)} bank details">
+      <div class="bc-top">
+        <div class="bc-id"><b>${esc(g.label)}</b><span>${esc(B.name || "Bank details coming soon")}</span></div>
+        <img class="bc-logo" src="assets/logo/mtm-logo-192.webp" alt="" width="160" height="175" decoding="async" />
+      </div>
+      <div class="bc-chip">${chip}</div>
+      <div class="bc-num">${acct ? esc(acctFmt) : "Coming soon"}</div>
+      <div class="bc-name">${esc(B.accountName || "Manifestation Time Ministries")}</div>
+    </div>
+    ${acct ? `<button class="bc-copy" data-copy="${esc(acct)}" aria-label="Copy ${esc(g.label)} account number ${esc(acct)}"><svg class="ico"><use href="#i-copy"/></svg><span>Copy account number</span></button>` : `<p class="bc-soon">The account details for this offering will be added here soon.</p>`}`;
     $("#gDetail").innerHTML =
       `<h3>${esc(g.title)}</h3><p class="gd-desc">${esc(g.desc)}</p>
-      <ul class="gd-points">${g.points.map((p) => `<li><svg class="ico"><use href="#i-check"/></svg>${esc(p)}</li>`).join("")}</ul>
-    
       <blockquote class="gd-verse">“${esc(g.verse[0])}”<cite>${esc(g.verse[1])}</cite></blockquote>`;
     if (animate && !reduce) {
       card.classList.remove("swap");
@@ -2152,6 +2178,16 @@
     try {
       await navigator.clipboard.writeText(b.dataset.copy);
       toast("Account number copied");
+      const t = b.querySelector("span");
+      if (t && !b.classList.contains("copied")) {
+        const was = t.textContent;
+        b.classList.add("copied");
+        t.textContent = "Copied";
+        setTimeout(() => {
+          b.classList.remove("copied");
+          t.textContent = was;
+        }, 2000);
+      }
     } catch (err) {
       toast("Copy not available here. Number: " + b.dataset.copy);
     }
@@ -2233,11 +2269,16 @@
   }, 1000);
   requestAnimationFrame(loop);
   const loader = $("#loader");
+  // Lift the loader as soon as the text is ready; photos and videos keep loading behind it.
+  let lifted = false;
   const finish = () => {
+    if (lifted) return;
+    lifted = true;
     loader.classList.add("done");
     setTimeout(() => root.classList.add("ready"), 120);
   };
-  if (document.readyState === "complete") setTimeout(finish, 300);
-  else addEventListener("load", () => setTimeout(finish, 200));
-  setTimeout(finish, 1800);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() =>
+    setTimeout(finish, 150),
+  );
+  setTimeout(finish, 900); // never wait longer than this
 }

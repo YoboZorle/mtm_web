@@ -1,5 +1,7 @@
 # Netlify: every page has its own address and opens the site
 /index.html               /            301
+/shop                     https://selar.com/m/isaacperes  302
+/shop/                    https://selar.com/m/isaacperes  302
 /about                    /index.html  200
 /ministries               /index.html  200
 /services                 /index.html  200

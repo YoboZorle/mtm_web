@@ -1,5 +1,7 @@
 # Apache / cPanel hosting: every page has its own address and opens the site
 RewriteEngine On
+# joinmtm.org/shop -> Selar store
+RewriteRule ^shop/?$ https://selar.com/m/isaacperes [R=302,L]
 RewriteRule ^(about|ministries|services|connect|events|give|contact|privacy)/?$ index.html [L]
 RewriteRule ^give/(offering|thanksgiving|project)/?$ index.html [L]
 RewriteRule ^connect/(followership|first-timer|membership|join|prayer|counselling)/?$ index.html [L]
